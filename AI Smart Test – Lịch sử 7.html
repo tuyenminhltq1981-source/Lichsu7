@@ -1,0 +1,740 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>AI Smart Test – Lịch sử 7</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Cpath d='M18 33l10 10 18-22' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f2f7f7;--surface:#fff;--surface2:#f6faf9;--ink:#12302f;--muted:#5b7473;--line:#d5e3e2;
+  --pri:#0f766e;--pri-ink:#fff;--pri-soft:#d9f2ee;--acc:#f59e0b;--acc-soft:#fff3d6;
+  --ok:#15803d;--ok-soft:#dcf5e5;--bad:#c2410c;--bad-soft:#fde5da;--info:#2563eb;--info-soft:#dfe9ff;
+  --shadow:0 1px 2px rgba(15,60,58,.06),0 8px 24px rgba(15,60,58,.07);--r:16px;
+}
+:root[data-theme=dark]{
+  --bg:#0c1a1a;--surface:#132625;--surface2:#173130;--ink:#e6f3f1;--muted:#93b0ae;--line:#264543;
+  --pri:#2dd4bf;--pri-ink:#04211e;--pri-soft:#12423e;--acc:#fbbf24;--acc-soft:#3d2f0b;
+  --ok:#4ade80;--ok-soft:#12361f;--bad:#fb923c;--bad-soft:#3b2112;--info:#93b4ff;--info-soft:#1a2a52;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;min-height:100vh;overflow-wrap:anywhere}
+img,svg,canvas{max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hide{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--surface);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:10px max(16px,env(safe-area-inset-left));}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px;min-width:0}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pri),#14b8a6);display:grid;place-items:center;flex:none}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.1}
+.sp{flex:1}
+.iconbtn{border:1px solid var(--line);background:var(--surface2);border-radius:12px;padding:8px 12px;display:inline-flex;align-items:center;gap:6px;min-height:40px}
+.iconbtn:hover{border-color:var(--pri)}
+main{max-width:1180px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 60px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:20px}
+.view{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* buttons */
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;transition:transform .12s,box-shadow .12s,background .12s;text-align:center}
+.btn:active{transform:scale(.98)}
+.btn.pri{background:var(--pri);color:var(--pri-ink);box-shadow:0 4px 14px rgba(15,118,110,.28)}
+.btn.pri:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--surface2);border:1px solid var(--line)}
+.btn.sec:hover{border-color:var(--pri)}
+.btn.warn{background:var(--acc);color:#3a2600}
+.btn.danger{background:var(--bad-soft);color:var(--bad);border:1px solid var(--bad)}
+.btn.big{font-size:18px;padding:14px 26px;min-height:54px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* home */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.org{text-align:center;font-weight:700;text-transform:uppercase;font-size:13px;color:var(--muted);letter-spacing:.4px}
+.org b{display:block;color:var(--ink);font-size:14px}
+h1{font-size:clamp(22px,4vw,32px);line-height:1.2;margin:10px 0 6px;text-align:center}
+.sub{text-align:center;color:var(--muted);margin:0 0 14px}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px;margin:14px 0}
+.chip{background:var(--pri-soft);border-radius:14px;padding:10px 12px}
+.chip span{display:block;font-size:12px;color:var(--muted)}
+.chip b{font-size:18px}
+label.f{display:block;font-weight:700;margin:12px 0 6px}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 13px;min-height:46px}
+input:focus,select:focus,textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px var(--pri-soft)}
+.err{color:var(--bad);font-size:14px;margin-top:4px;min-height:1.2em}
+ol.guide{padding-left:20px;margin:8px 0}ol.guide li{margin:6px 0}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.mode{border:2px solid var(--line);border-radius:14px;padding:12px;text-align:left;background:var(--surface2)}
+.mode.on{border-color:var(--pri);background:var(--pri-soft)}
+.mode b{display:block}.mode span{font-size:13px;color:var(--muted)}
+.badge{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:var(--pri-soft);color:var(--pri)}
+.badge.acc{background:var(--acc-soft);color:#9a6700}:root[data-theme=dark] .badge.acc{color:var(--acc)}
+.badge.ok{background:var(--ok-soft);color:var(--ok)}.badge.bad{background:var(--bad-soft);color:var(--bad)}.badge.info{background:var(--info-soft);color:var(--info)}
+/* exam */
+.bar{position:sticky;top:59px;z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center}
+@media(max-width:560px){.bar{grid-template-columns:1fr auto;top:57px}.bar .tbtn{grid-column:1/-1;width:100%}}
+.prog{height:12px;background:var(--pri-soft);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),#34d399);border-radius:99px;transition:width .4s ease}
+.ptxt{font-size:13px;color:var(--muted);margin-top:4px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:22px;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:4px 14px;min-width:96px;text-align:center}
+.timer.low{background:var(--bad-soft);color:var(--bad);border-color:var(--bad);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.65}}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;margin-top:16px;align-items:start}
+@media(max-width:900px){.exam{grid-template-columns:1fr}.navwrap{order:-1}}
+.navwrap{position:sticky;top:130px}
+@media(max-width:900px){.navwrap{position:static}.navwrap .navbody.collapsed{display:none}}
+.navhead{display:flex;justify-content:space-between;align-items:center;font-weight:800}
+.nsec{font-size:12px;color:var(--muted);font-weight:700;margin:12px 0 6px;text-transform:uppercase}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:7px}
+.nb{height:42px;border-radius:11px;border:2px solid var(--line);background:var(--surface2);font-weight:700;position:relative}
+.nb.done{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.nb.part{background:repeating-linear-gradient(45deg,var(--ok-soft),var(--ok-soft) 5px,var(--surface2) 5px,var(--surface2) 10px);border-color:var(--ok)}
+.nb.flag{background:var(--acc-soft);border-color:var(--acc);color:#9a6700}:root[data-theme=dark] .nb.flag{color:var(--acc)}
+.nb.flag::after{content:"⚑";position:absolute;top:-6px;right:-3px;font-size:13px}
+.nb.cur{box-shadow:0 0 0 3px var(--pri);}
+.legend{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12.5px;color:var(--muted);margin-top:12px}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;border:2px solid var(--line);vertical-align:-2px;margin-right:4px}
+.qcard{min-height:360px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.qno{font-weight:800;font-size:20px;color:var(--pri)}
+.orig{font-size:12px;color:var(--muted)}
+.qtext{font-size:18px;font-weight:600;margin:6px 0 14px}
+.passage{border-left:5px solid var(--acc);background:var(--acc-soft);padding:12px 14px;border-radius:0 12px 12px 0;margin:6px 0 14px}
+.passage small{display:block;color:var(--muted);margin-top:6px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);background:var(--surface2);border-radius:14px;padding:12px 14px;transition:border-color .15s,background .15s,transform .1s}
+.opt:hover{border-color:var(--pri)}
+.opt .lab{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--surface);border:2px solid var(--line)}
+.opt.sel{border-color:var(--pri);background:var(--pri-soft)}.opt.sel .lab{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .lab{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .lab{background:var(--bad);color:#fff;border-color:var(--bad)}
+.tfrow{border:1.5px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;background:var(--surface2)}
+.tfrow.ok{border-color:var(--ok);background:var(--ok-soft)}.tfrow.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tfrow p{margin:0 0 10px}
+.tfbtns{display:flex;gap:8px}
+.tfb{flex:1;max-width:150px;border:2px solid var(--line);background:var(--surface);border-radius:12px;padding:9px;font-weight:800;min-height:44px}
+.tfb.sel{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.tfb.key{box-shadow:0 0 0 3px var(--ok)}
+textarea.ess{min-height:210px;resize:vertical;line-height:1.6}
+.qfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.fb{margin-top:14px;border-radius:14px;padding:12px 14px;font-weight:600}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}.fb.bad{background:var(--bad-soft);color:var(--bad)}.fb.info{background:var(--info-soft);color:var(--info)}
+.ref{background:var(--surface2);border:1px dashed var(--pri);border-radius:12px;padding:10px 14px;margin-top:10px;font-weight:400}
+.ref p{margin:4px 0}.ref .l2{padding-left:18px}
+/* result */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.tile{border-radius:14px;padding:14px;background:var(--surface2);border:1px solid var(--line);text-align:center}
+.tile b{display:block;font-size:28px;line-height:1.1}.tile span{font-size:13px;color:var(--muted)}
+.tile.ok b{color:var(--ok)}.tile.bad b{color:var(--bad)}.tile.info b{color:var(--info)}
+.scorebox{display:flex;flex-wrap:wrap;gap:18px;align-items:center;background:linear-gradient(135deg,var(--pri-soft),var(--surface2));border-radius:var(--r);padding:18px}
+.big-n{font-size:clamp(40px,9vw,64px);font-weight:900;color:var(--pri);line-height:1}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.hb{display:grid;grid-template-columns:minmax(90px,170px) 1fr 46px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.hb .tr{height:14px;background:var(--line);border-radius:99px;overflow:hidden}.hb .tr i{display:block;height:100%;border-radius:99px;background:var(--pri)}
+.rv{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--surface2)}
+.rv.ok{border-left:6px solid var(--ok)}.rv.bad{border-left:6px solid var(--bad)}.rv.pa{border-left:6px solid var(--acc)}.rv.bl{border-left:6px solid var(--muted)}
+/* teacher */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 16px}
+.tab{border:1px solid var(--line);background:var(--surface2);border-radius:999px;padding:8px 16px;font-weight:700}
+.tab.on{background:var(--pri);color:var(--pri-ink);border-color:var(--pri)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.fld{margin:8px 0}.fld>label{font-weight:700;display:block;margin-bottom:4px}
+.sw{display:flex;align-items:center;gap:10px;padding:8px 0}
+.sw input{width:22px;height:22px;accent-color:var(--pri);flex:none}
+.hint{font-size:13px;color:var(--muted)}
+table.t{border-collapse:collapse;width:100%;font-size:14px}
+td select{min-width:96px;width:auto}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table.t th,table.t td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.t th{background:var(--surface2);position:sticky;top:0;white-space:nowrap}
+.alert{border-radius:14px;padding:12px 14px;margin:10px 0;background:var(--acc-soft);border:1px solid var(--acc)}
+.alert.red{background:var(--bad-soft);border-color:var(--bad)}
+.alert.blue{background:var(--info-soft);border-color:var(--info)}
+.alert ul{margin:6px 0 0;padding-left:20px}
+/* modal / toast */
+.mback{position:fixed;inset:0;background:rgba(5,25,24,.55);z-index:80;display:grid;place-items:center;padding:16px;animation:fade .2s}
+.modal{background:var(--surface);border-radius:var(--r);max-width:620px;width:100%;max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.modal h3{margin:0 0 10px}
+.toasts{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:90;display:grid;gap:8px;width:min(92vw,460px)}
+.toast{background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);animation:fade .25s;font-weight:600}
+@media(max-width:560px){.hide-sm{display:none}.iconbtn{padding:8px 11px;white-space:nowrap}.brand small{display:none}}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:26px}
+@media print{
+  body{background:#fff;color:#000}.top,.noprint,.toasts,.foot{display:none!important}
+  .view{display:none!important}#v-result{display:block!important}.card{box-shadow:none;border:1px solid #999;break-inside:avoid}
+  .rv{break-inside:avoid}main{padding:0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12l5 5L20 6"/></svg></div>
+    <div>AI Smart Test<small id="hdrSub">Website kiểm tra thông minh</small></div></div>
+  <div class="sp"></div>
+  <button class="iconbtn" id="btnTheme" aria-label="Chuyển chế độ sáng hoặc tối" title="Sáng / Tối">🌓 <span class="hide-sm" id="themeLbl">Tối</span></button>
+  <button class="iconbtn" id="btnTeacher" title="Khu vực dành cho giáo viên">🔒 <span class="hide-sm">Giáo viên</span></button>
+</header>
+<main>
+  <section id="v-home" class="view"></section>
+  <section id="v-exam" class="view hide"></section>
+  <section id="v-result" class="view hide"></section>
+  <section id="v-teacher" class="view hide"></section>
+  <div class="foot noprint">AI Smart Test · chạy ngoại tuyến · dữ liệu chỉ lưu trên thiết bị này, không gửi ra ngoài.</div>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<script>
+const DATA = {"meta": {"id": "lichsu7-cuoiHKI-2026-2027", "subject": "Lịch sử", "grade": "Lớp 7", "year": "Năm học 2026–2027 · Cuối học kì I", "title": "Đề cương ôn tập môn Lịch sử 7", "minutes": 45, "pMcq": 0.25, "pTf": 2.0, "pEssay": {"q17": 1.25, "q18": 1.25, "q19": 1.25, "q20": 1.25}, "tfRule": {"1": 0.1, "2": 0.25, "3": 0.5, "4": 1}, "org1": "UBND XÃ TUY PHONG", "org2": "TRƯỜNG TH&THCS PHONG PHÚ"}, "Q": [{"id": "q1", "no": 1, "type": "mcq", "topic": "Trung Quốc thời phong kiến", "text": "Dưới thời Minh - Thanh, thể loại văn học nào phát triển đến đỉnh cao với nhiều kiệt tác đồ sộ?", "opts": [{"k": "A", "t": "Thơ tự do."}, {"k": "B", "t": "Văn biền ngẫu."}, {"k": "C", "t": "Tiểu thuyết chương hồi."}, {"k": "D", "t": "Truyện ngụ ngôn."}]}, {"id": "q2", "no": 2, "type": "mcq", "topic": "Trung Quốc thời phong kiến", "text": "Bốn phát minh kĩ thuật quan trọng (Tứ đại phát minh) của Trung Quốc thời phong kiến đóng góp to lớn cho văn minh nhân loại bao gồm", "opts": [{"k": "A", "t": "kĩ thuật làm giấy, kĩ thuật in, la bàn, thuốc súng."}, {"k": "B", "t": "động cơ hơi nước, máy kéo sợi, la bàn, ô tô."}, {"k": "C", "t": "kĩ thuật đúc đồng, bàn tính, la bàn, máy bay."}, {"k": "D", "t": "máy gặt đập, máy điện thoại, kĩ thuật in, kính thiên văn."}]}, {"id": "q3", "no": 3, "type": "mcq", "topic": "Ấn Độ thời phong kiến", "text": "Hai dòng sông lớn nào đã bồi đắp nên những đồng bằng phù sa rộng lớn và màu mỡ ở miền Bắc Ấn Độ?", "opts": [{"k": "A", "t": "Sông Ni-lơ và sông Mê-công."}, {"k": "B", "t": "Sông Ti-gơ-rơ và sông Ơ-phơ-rát."}, {"k": "C", "t": "Sông Hoàng Hà và sông Trường Giang."}, {"k": "D", "t": "Sông Ấn và sông Hằng."}]}, {"id": "q4", "no": 4, "type": "mcq", "topic": "Ấn Độ thời phong kiến", "text": "Vương triều Gúp-ta được thành lập vào đầu thế kỉ IV đã đạt được thành tựu nổi bật nào về mặt chính trị?", "opts": [{"k": "A", "t": "Thống nhất hầu hết miền Bắc Ấn Độ."}, {"k": "B", "t": "Đẩy lùi hoàn toàn thực dân Anh xâm lược."}, {"k": "C", "t": "Xóa bỏ triệt để chế độ phân biệt đẳng cấp."}, {"k": "D", "t": "Đưa Hồi giáo trở thành tôn giáo duy nhất."}]}, {"id": "q5", "no": 5, "type": "mcq", "topic": "Đông Nam Á thời trung đại", "text": "Ở khu vực hải đảo Đông Nam Á, vương quốc Ma-ja-pa-hít (In-đô-nê-xi-a) đã đạt đến giai đoạn phát triển hùng mạnh nhất vào khoảng thời gian nào?", "opts": [{"k": "A", "t": "Thế kỉ VII – VIII."}, {"k": "B", "t": "Thế kỉ IX – X."}, {"k": "C", "t": "Thế kỉ XIII – XIV."}, {"k": "D", "t": "Thế kỉ XVI – XVII."}]}, {"id": "q6", "no": 6, "type": "mcq", "topic": "Đông Nam Á thời trung đại", "text": "Thời kỳ phát triển hoàng kim nhất của Vương quốc Cam-pu-chia với nhiều công trình kiến trúc đền tháp đồ sộ kéo dài từ thế kỉ IX đến thế kỉ XV được gọi là thời kì", "opts": [{"k": "A", "t": "Phù Nam."}, {"k": "B", "t": "Chân Lạp."}, {"k": "C", "t": "Ăng-cor."}, {"k": "D", "t": "Định Tường."}]}, {"id": "q7", "no": 7, "type": "mcq", "topic": "Trung Quốc thời phong kiến", "text": "Tác phẩm nào sau đây không thuộc bốn kiệt tác tiểu thuyết chương hồi tiêu biểu của văn học Trung Quốc thời Minh - Thanh?", "opts": [{"k": "A", "t": "Tam quốc diễn nghĩa."}, {"k": "B", "t": "Tây du ký."}, {"k": "C", "t": "Hồng lâu mộng."}, {"k": "D", "t": "Nam quốc sơn hà."}]}, {"id": "q8", "no": 8, "type": "mcq", "topic": "Trung Quốc thời phong kiến", "text": "Quần thể kiến trúc cung điện quy mô đồ sộ tiêu biểu được xây dựng từ thời nhà Minh tại Bắc Kinh (Trung Quốc) là", "opts": [{"k": "A", "t": "Tử Cấm Thành."}, {"k": "B", "t": "Chùa Một Cột."}, {"k": "C", "t": "Đền Pác-thê-nông."}, {"k": "D", "t": "Đấu trường Cô-li-dê."}]}, {"id": "q9", "no": 9, "type": "mcq", "topic": "Ấn Độ thời phong kiến", "text": "Miền Nam của bán đảo Ấn Độ có dạng địa hình nổi bật nào?", "opts": [{"k": "A", "t": "Sa mạc Xa-ha-ra."}, {"k": "B", "t": "Cao nguyên Đê-can."}, {"k": "C", "t": "Đồng bằng sông Ni-lơ."}, {"k": "D", "t": "Bán đảo I-ta-li-a."}]}, {"id": "q10", "no": 10, "type": "mcq", "topic": "Ấn Độ thời phong kiến", "text": "Vị hoàng đế nào đã đưa Đế quốc Mô-gôn phát triển đến thời kì thịnh vượng nhất nhờ thi hành chính sách hòa hợp tôn giáo và dân tộc?", "opts": [{"k": "A", "t": "Bơ-bơ."}, {"k": "B", "t": "A-cơ-ba."}, {"k": "C", "t": "Mác-tin Lu-thơ."}, {"k": "D", "t": "C. Cô-lôm-bô."}]}, {"id": "q11", "no": 11, "type": "mcq", "topic": "Đông Nam Á thời trung đại", "text": "Vương quốc Lan Xang (Lào) chính thức được thành lập vào năm 1353 do công lao hợp nhất các mường Lào của nhân vật lịch sử nào?", "opts": [{"k": "A", "t": "Pha Ngừm."}, {"k": "B", "t": "Dây-a-véc-măng VII."}, {"k": "C", "t": "Kỷ Tăng An."}, {"k": "D", "t": "Bơ-bơ."}]}, {"id": "q12", "no": 12, "type": "mcq", "topic": "Đông Nam Á thời trung đại", "text": "Từ nửa đầu thế kỉ XVI, tình hình chung của nhiều vương quốc phong kiến ở khu vực Đông Nam Á bắt đầu bước vào giai đoạn nào?", "opts": [{"k": "A", "t": "Giai đoạn suy thoái và khủng hoảng."}, {"k": "B", "t": "Thời kỳ phát triển thịnh vượng nhất."}, {"k": "C", "t": "Giai đoạn thiết lập chế độ tư bản."}, {"k": "D", "t": "Thời kỳ hợp nhất thành một đế quốc."}]}, {"id": "q13", "no": 13, "type": "tf", "topic": "Ấn Độ thời phong kiến", "stem": "Lăng Tát Giơ Ma-han (Taj Mahal) ở A-gra được vua Sa Da-han cho xây dựng vào thế kỉ XVII để tưởng nhớ hoàng hậu Mu-tam Ma-han. Công trình được làm bằng đá cẩm thạch trắng, kết hợp tinh xảo giữa phong cách kiến trúc Hồi giáo Ba Tư với nghệ thuật truyền thống Ấn Độ, được coi là kiệt tác của mỹ thuật thế giới.", "source": "(Nguồn: Đặng Đức An, Các di sản văn hóa thế giới, NXB Hà Nội, Hà Nội, 2004, tr. 115)", "items": [{"k": "a", "t": "Lăng Tát Giơ Ma-han (Taj Mahal) được xây dựng dưới thời Đế quốc Mô-gôn bằng chất liệu đá cẩm thạch trắng."}, {"k": "b", "t": "Lăng Tát Giơ Ma-han là biểu tượng tiêu biểu cho sự giao thoa nghệ thuật giữa kiến trúc Hồi giáo với nghệ thuật truyền thống Ấn Độ."}, {"k": "c", "t": "Nghệ thuật kiến trúc thời Mô-gôn chỉ sao chép nguyên mẫu kiến trúc Ba Tư, không có đóng góp gì mới cho nền kiến trúc Ấn Độ."}, {"k": "d", "t": "Công trình lăng Tát Giơ Ma-han thể hiện trình độ kĩ thuật xây dựng điêu luyện và sức sáng tạo tuyệt vời của nhân dân lao động Ấn Độ."}]}, {"id": "q14", "no": 14, "type": "tf", "topic": "Đông Nam Á thời trung đại", "stem": "Ở khu vực hải đảo, Vương quốc Ma-ja-pa-hít được thành lập vào cuối thế kỉ XIII trên đảo Gia-va (In-đô-nê-xi-a). Đến thế kỉ XIV, Ma-ja-pa-hít đã vươn lên trở thành một đế quốc hàng hải hùng mạnh, thống nhất hầu hết các đảo trong quần đảo In-đô-nê-xi-a. Cùng với sự ra đời của thương cảng Ma-lắc-ca vào thế kỉ XV, Đông Nam Á hải đảo trở thành trung tâm giao thương hàng hải sầm uất bậc nhất thế giới.", "source": "(Nguồn: Vũ Dương Ninh (Chủ biên), Lịch sử văn minh thế giới, NXB Giáo dục, Hà Nội, 2002, tr. 204)", "items": [{"k": "a", "t": "Vương quốc Ma-ja-pa-hít được hình thành vào cuối thế kỉ XIII trên đảo Gia-va thuộc In-đô-nê-xi-a."}, {"k": "b", "t": "Sự phát triển của Ma-ja-pa-hít và thương cảng Ma-lắc-ca chứng tỏ nền kinh tế thương mại hàng hải đóng vai trò động lực quan trọng đối với sự thịnh vượng của các quốc gia hải đảo Đông Nam Á."}, {"k": "c", "t": "Thành công của Vương quốc Ma-ja-pa-hít và Ma-lắc-ca thể hiện sự năng động và khả năng tận dụng ưu thế vị trí địa lí hải đảo của cư dân Đông Nam Á trong thời kỳ trung đại."}, {"k": "d", "t": "Sự phát triển của các quốc gia hải đảo như Ma-ja-pa-hít đã làm chấm dứt hoàn toàn hoạt động sản xuất nông nghiệp, khiến toàn bộ cư dân chuyển sang làm nghề buôn bán biển."}]}, {"id": "q15", "no": 15, "type": "tf", "topic": "Ấn Độ thời phong kiến", "stem": "Người Ấn Độ thời phong kiến đã đạt được những thành tựu rực rỡ về khoa học tự nhiên. Trong toán học, họ đã sáng tạo ra hệ thống 10 chữ số (trong đó có số 0) và phát minh ra phương pháp tính theo hệ thập phân. Về y học, họ biết sử dụng thảo mộc làm thuốc, thực hiện các phẫu thuật phức tạp và coi trọng việc phòng bệnh thông qua luyện tập Y-ô-ga (Yoga).", "source": "(Nguồn: Vũ Dương Ninh (Chủ biên), Lịch sử văn minh thế giới, NXB Giáo dục, Hà Nội, 2002, tr. 146)", "items": [{"k": "a", "t": "Người Ấn Độ đã sáng tạo ra hệ thống 10 chữ số (bao gồm cả số 0) và phát minh ra hệ đếm thập phân."}, {"k": "b", "t": "Việc sáng tạo ra số 0 và hệ đếm thập phân của người Ấn Độ đã có đóng góp to lớn cho sự phát triển của toán học nhân loại."}, {"k": "c", "t": "Các phát minh toán học và y học của Ấn Độ chỉ lưu hành khép kín trong nước, hoàn toàn không ảnh hưởng đến các nền văn minh khác."}, {"k": "d", "t": "Những thành tựu khoa học tự nhiên chứng tỏ tư duy logic sắc bén và tinh thần tìm tòi, ứng dụng thực tiễn của người Ấn Độ thời phong kiến."}]}, {"id": "q16", "no": 16, "type": "tf", "topic": "Đông Nam Á thời trung đại", "stem": "Vào giữa thế kỉ XI, vua A-nô-rơ-tha (Anawrahta) đã thống nhất các tiểu quốc trên lưu vực sông I-ra-oa-đi, thành lập nên Vương quốc Pa-gan mạnh mẽ ở Mi-an-ma. Sự hình thành của Pa-gan cùng với sự phát triển của Đại Việt, Chăm-pa ở phía đông đã đánh dấu giai đoạn bước vào thời kỳ phát triển thịnh vượng của các quốc gia phong kiến ở Đông Nam Á lục địa.", "source": "(Nguồn: Lương Ninh (Chủ biên), Lịch sử Đông Nam Á, NXB Giáo dục, Hà Nội, 2005, tr. 112)", "items": [{"k": "a", "t": "Giữa thế kỉ XI, Vương quốc Pa-gan được thống nhất trên lưu vực sông I-ra-oa-đi thuộc lãnh thổ Mi-an-ma ngày nay."}, {"k": "b", "t": "Sự ra đời và ổn định của Vương quốc Pa-gan cùng các quốc gia khác đã tạo tiền đề cho sự phát triển kinh tế, văn hóa thịnh vượng của khu vực Đông Nam Á từ sau thế kỉ X."}, {"k": "c", "t": "Sự xuất hiện của các quốc gia như Pa-gan chứng tỏ giai đoạn từ nửa sau thế kỉ X đến thế kỉ XV là thời kỳ định hình và phát triển rực rỡ của chế độ phong kiến ở Đông Nam Á."}, {"k": "d", "t": "Quá trình hình thành và phát triển của các quốc gia Đông Nam Á từ sau thế kỉ X diễn ra hoàn toàn biệt lập, không chịu bất kỳ tác động nào từ vị trí địa lí hay hoạt động thương mại hàng hải."}]}, {"id": "q17", "no": 17, "type": "essay", "topic": "Ấn Độ thời phong kiến", "text": "Trình bày sự ra đời của Đế quốc Mô-gôn và các chính sách cải cách tiến bộ của Hoàng đế A-cơ-ba (Akbar) trên các lĩnh vực chính trị, tôn giáo."}, {"id": "q18", "no": 18, "type": "essay", "topic": "Đông Nam Á thời trung đại", "text": "Tại Việt Nam, cư dân các vương quốc cổ như Chăm-pa và Phù Nam đã tiếp thu những thành tựu văn hóa nào từ Ấn Độ? Kể tên 2 di sản văn hóa tiêu biểu ở Việt Nam mang đậm dấu ấn văn hóa Ấn Độ."}, {"id": "q19", "no": 19, "type": "essay", "topic": "Ấn Độ thời phong kiến", "text": "Trình bày điểm khác biệt căn bản trong chính sách cai trị (về tôn giáo và dân tộc) giữa Vương triều Đê-li và Đế quốc Mô-gôn dưới thời Hoàng đế A-cơ-ba."}, {"id": "q20", "no": 20, "type": "essay", "topic": "Đông Nam Á thời trung đại", "text": "Từ việc tìm hiểu các thành tựu văn hóa Đông Nam Á chịu ảnh hưởng của văn hóa Ấn Độ, em có nhận xét gì về cách thức tiếp thu văn hóa của cư dân Đông Nam Á thời kì trung đại?"}]};
+const SECRET = "eyJtY3EiOiB7InExIjogIkMiLCAicTIiOiAiQSIsICJxMyI6ICJEIiwgInE0IjogIkEiLCAicTUiOiAiQyIsICJxNiI6ICJDIiwgInE3IjogIkQiLCAicTgiOiAiQSIsICJxOSI6ICJCIiwgInExMCI6ICJCIiwgInExMSI6ICJBIiwgInExMiI6ICJBIn0sICJ0ZiI6IHsicTEzIjogeyJhIjogdHJ1ZSwgImIiOiB0cnVlLCAiYyI6IGZhbHNlLCAiZCI6IHRydWV9LCAicTE0IjogeyJhIjogdHJ1ZSwgImIiOiB0cnVlLCAiYyI6IHRydWUsICJkIjogZmFsc2V9LCAicTE1IjogeyJhIjogdHJ1ZSwgImIiOiB0cnVlLCAiYyI6IGZhbHNlLCAiZCI6IHRydWV9LCAicTE2IjogeyJhIjogdHJ1ZSwgImIiOiB0cnVlLCAiYyI6IHRydWUsICJkIjogZmFsc2V9fSwgInJlZiI6IHsicTE3IjogWyLEkOG6vyBxdeG7kWMgTcO0LWfDtG4gKHRo4budaSBIb8OgbmcgxJHhur8gQS1jxqEtYmEpIiwgIi0gU+G7sSByYSDEkeG7nWk6IE7Eg20gMTUyNiwgQsahLWLGoSAoQmFidXIpIOKAkyBuZ8aw4budaSBI4buTaSBnacOhbyBn4buRYyBNw7RuZyBD4buVIOKAkyBs4bqtdCDEkeG7lSBWxrDGoW5nIHRyaeG7gXUgxJDDqi1saSwgbOG6rXAgcmEgxJDhur8gcXXhu5FjIE3DtC1nw7RuLiIsICItIEPDoWMgY2jDrW5oIHPDoWNoIGPhuqNpIGPDoWNoIHRo4budaSBIb8OgbmcgxJHhur8gQS1jxqEtYmE6IiwgIisgQ2jDrW5oIHRy4buLOiBD4bqjaSBjw6FjaCBi4buZIG3DoXkgbmjDoCBuxrDhu5tjIHThuq1wIHF1eeG7gW4sIMSRbyDEkeG6oWMgbOG6oWkgcnXhu5luZyDEkeG6pXQsIMSR4buLbmggcmEgbeG7qWMgdGh14bq/IGjhu6NwIGzDrSB2w6AgYsOsbmgg4buVbiB0aeG7gW4gdOG7hy4iLCAiKyBUw7RuIGdpw6FvOiBUaGkgaMOgbmggY2jDrW5oIHPDoWNoIGjDsmEgaOG7o3AgdMO0biBnacOhbyB2w6AgaMOyYSBo4bujcCBkw6JuIHThu5ljOyBiw6NpIGLhu48gXCJ0aHXhur8gdGjDom5cIiDEkcOhbmggdsOgbyBuZ8aw4budaSBraMO0bmcgdGhlbyBI4buTaSBnacOhbzsgYuG7lSBk4bulbmcgbmfGsOG7nWkg4bqkbiDEkOG7mSB2w6BvIGLhu5kgbcOheSBxdWFuIGzhuqFpLiJdLCAicTE4IjogWyItIE5o4buvbmcgdGjDoG5oIHThu7F1IHRp4bq/cCB0aHU6IFRp4bq/cCB0aHUgduG7gSB0w7RuIGdpw6FvICjhuqRuIMSQ4buZIGdpw6FvLCBQaOG6rXQgZ2nDoW8pLCBjaOG7ryB2aeG6v3QgKGNo4buvIFBo4bqhbiksIG5naOG7hyB0aHXhuq10IGtp4bq/biB0csO6YyDEkeG7gW4gdGjDoXAgdsOgIGvEqSB0aHXhuq10IHThuqFjIHTGsOG7o25nIHRo4bqnbi9QaOG6rXQuIiwgIi0gMiBkaSBz4bqjbiB0acOqdSBiaeG7g3UgdOG6oWkgVmnhu4d0IE5hbTogVGjDoW5oIMSR4buLYSBN4bu5IFPGoW4gdsOgIFBo4bqtdCB2aeG7h24gxJDhu5NuZyBExrDGoW5nIChob+G6t2MgaOG7hyB0aOG7kW5nIFRow6FwIENoxINtIOG7nyBOYW0gVHJ1bmcgQuG7mSwgdMaw4bujbmcgUGjhuq10IGfhu5cgw5NjIEVvIOG7nyBOYW0gQuG7mSkuIl0sICJxMTkiOiBbIsSQaeG7g20ga2jDoWMgYmnhu4d0IHRyb25nIGNow61uaCBzw6FjaCBjYWkgdHLhu4siLCAiLSBWxrDGoW5nIHRyaeG7gXUgxJDDqi1saTogVGhpIGjDoG5oIGNow61uaCBzw6FjaCBwaMOibiBiaeG7h3QgxJHhu5FpIHjhu60gdMO0biBnacOhbyB2w6AgZMOibiB04buZYzsgxrB1IMOhaSBuZ8aw4budaSBI4buTaSBnacOhbyBuZ2/huqFpIHThu5ljLCDDoXAgxJHhurd0IEjhu5NpIGdpw6FvIGzDoG0gcXXhu5FjIGdpw6FvLCB0aHUgXCJ0aHXhur8gdGjDom5cIiBu4bq3bmcgbuG7gSDEkeG7kWkgduG7m2kgY8awIGTDom4ga2jDtG5nIHRoZW8gSOG7k2kgZ2nDoW8uIiwgIi0gxJDhur8gcXXhu5FjIE3DtC1nw7RuICh0aOG7nWkgQS1jxqEtYmEpOiBUaGkgaMOgbmggY2jDrW5oIHPDoWNoIGjDsmEgaOG7o3AgdMO0biBnacOhbyB2w6AgZMOibiB04buZYzsgYsOjaSBi4buPIFwidGh14bq/IHRow6JuXCIgxJHDoW5oIHbDoG8gbmfGsOG7nWkga2jDtG5nIHRoZW8gSOG7k2kgZ2nDoW8sIHRo4buxYyBoaeG7h24gYsOsbmggxJHhurNuZyBnaeG7r2EgY8OhYyB0w7RuIGdpw6FvIHbDoCBi4buVIGThu6VuZyBuZ8aw4budaSDhuqRuIMSQ4buZICh0aGVvIOG6pG4gxJDhu5kgZ2nDoW8pIHbDoG8gYuG7mSBtw6F5IHF1YW4gbOG6oWkuIl0sICJxMjAiOiBbIk5o4bqtbiB4w6l0IiwgIi0gQ8awIGTDom4gxJDDtG5nIE5hbSDDgSBraMO0bmcgdGnhur9wIHRodSBt4buZdCBjw6FjaCB0aOG7pSDEkeG7mW5nLCBy4bqtcCBraHXDtG4gbcOgIHRp4bq/cCB0aHUgbeG7mXQgY8OhY2ggY8OzIGNo4buNbiBs4buNYywgbGluaCBob+G6oXQgdsOgIMSR4bqneSBzw6FuZyB04bqhby4iLCAiLSBI4buNIMSRw6MgZHVuZyBo4bujcCBr4bq/dCBo4bujcCBow6BpIGjDsmEgY8OhYyB54bq/dSB04buRIHbEg24gaMOzYSBuZ2/huqFpIG5o4bqtcCB04burIOG6pG4gxJDhu5kgduG7m2kgYuG6o24gc+G6r2MgdsSDbiBow7NhIGTDom4gZ2lhbiBi4bqjbiDEkeG7i2EgxJHhu5ljIMSRw6FvIMSR4buDIHThuqFvIG7Dqm4gbmjhu69uZyBz4bqjbiBwaOG6qW0gdsSDbiBow7NhIG1hbmcgxJHhuq1tIHRpbmggdGjhuqduIHbDoCBi4bqjbiBz4bqvYyByacOqbmcgY+G7p2EgdOG7q25nIGTDom4gdOG7mWMuIl19fQ==";
+</script>
+<script>
+(function(){
+'use strict';
+/* ====================== tiện ích ====================== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const mem={};
+const LS={cfg:'aist.cfg.v1',ses:'aist.session.v1',res:'aist.results.v1',theme:'aist.theme',pin:'aist.pin.v1',last:'aist.last.v1',name:'aist.lastStudent.v1'};
+function load(k,def){try{const v=localStorage.getItem(k);return v==null?def:JSON.parse(v)}catch(e){return k in mem?JSON.parse(mem[k]):def}}
+function save(k,v){const s=JSON.stringify(v);try{localStorage.setItem(k,s);return true}catch(e){mem[k]=s;if(!save.warned){save.warned=true;toast('Trình duyệt không cho lưu dữ liệu lâu dài (có thể đang ở chế độ ẩn danh). Dữ liệu chỉ giữ đến khi đóng trang.')}return false}}
+function del(k){try{localStorage.removeItem(k)}catch(e){}delete mem[k]}
+function fmt(n){if(n==null||isNaN(n))return '–';return String(parseFloat(Number(n).toFixed(2))).replace('.',',')}
+function pad(n){return String(n).padStart(2,'0')}
+function mmss(sec){sec=Math.max(0,Math.round(sec));const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+':':'')+pad(m)+':'+pad(s)}
+function dstr(t){const d=new Date(t);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+function toast(msg,ms=4200){const t=document.createElement('div');t.className='toast';t.textContent=msg;$('#toasts').appendChild(t);setTimeout(()=>t.remove(),ms)}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function hash(s){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+function modal({title,body,actions,wide}){return new Promise(res=>{const root=$('#modalRoot');const b=document.createElement('div');b.className='mback';b.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}" ${wide?'style="max-width:860px"':''}><h3>${esc(title)}</h3><div class="mbody">${body}</div><div class="row" style="justify-content:flex-end;margin-top:16px">${(actions||[{l:'Đóng',v:true,c:'pri'}]).map((a,i)=>`<button class="btn ${a.c||'sec'}" data-i="${i}">${esc(a.l)}</button>`).join('')}</div></div>`;root.appendChild(b);
+ const close=v=>{b.remove();res(v)};b.addEventListener('click',e=>{const x=e.target.closest('[data-i]');if(x){const a=(actions||[{v:true}])[+x.dataset.i];if(a.pre&&a.pre(b)===false)return;close(a.v)}});
+ const f=b.querySelector('input,textarea,select,.btn.pri,.btn');f&&f.focus();b._close=close})}
+const decode=b64=>JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0))));
+const S=decode(SECRET); // đáp án và đáp án gợi ý (mã hóa nhẹ để không lộ khi xem nguồn)
+
+/* ====================== cấu hình ====================== */
+const QS=DATA.Q, QM=Object.fromEntries(QS.map(q=>[q.id,q]));
+const nTf=QS.filter(q=>q.type==='tf').length;
+const DEF={mode:'test',minutes:DATA.meta.minutes,shuffleQ:false,shuffleO:false,showReview:false,reveal:'now',allowRetry:false,
+ pMcq:DATA.meta.pMcq,pTf:DATA.meta.pTf,pEssay:Object.assign({},DATA.meta.pEssay),tfRule:Object.assign({},DATA.meta.tfRule),
+ confirm:{key:false,scoring:false,time:false},keyOv:{mcq:{},tf:{}},csvDec:',',
+ org1:DATA.meta.org1,org2:DATA.meta.org2,testTitle:DATA.meta.title};
+let cfg=merge(DEF,load(LS.cfg,{}));
+function merge(a,b){const o=Array.isArray(a)?a.slice():Object.assign({},a);for(const k in b){o[k]=(b[k]&&typeof b[k]==='object'&&!Array.isArray(b[k])&&a[k]&&typeof a[k]==='object')?merge(a[k],b[k]):b[k]}return o}
+const saveCfg=()=>save(LS.cfg,cfg);
+const keyMcq=id=>cfg.keyOv.mcq[id]||S.mcq[id];
+const keyTf=id=>cfg.keyOv.tf[id]||S.tf[id];
+const secOf=q=>q.type==='mcq'?'I':q.type==='tf'?'II':'III';
+const maxOf=q=>q.type==='mcq'?cfg.pMcq:q.type==='tf'?cfg.pTf/nTf:(cfg.pEssay[q.id]||0);
+const totalMax=()=>QS.reduce((s,q)=>s+maxOf(q),0);
+const autoMax=()=>QS.filter(q=>q.type!=='essay').reduce((s,q)=>s+maxOf(q),0);
+const TOPICS=[...new Set(QS.map(q=>q.topic))];
+
+/* ====================== chấm điểm ====================== */
+function evaluate(rec){
+  const per={};let auto=0,essay=0,pend=0,c=0,w=0,b=0,pa=0;
+  for(const q of QS){
+    const a=rec.answers[q.id],max=maxOf(q);let st,pts=0;
+    if(q.type==='mcq'){ if(!a)st='blank';else if(a===keyMcq(q.id)){st='correct';pts=max}else st='wrong' }
+    else if(q.type==='tf'){
+      const ans=a||{},n=Object.keys(ans).length;
+      if(!n)st='blank';else{const k=keyTf(q.id);let cnt=0;q.items.forEach(it=>{if(ans[it.k]===k[it.k])cnt++});
+        pts=max*(cfg.tfRule[cnt]||0);st=cnt===4?'correct':cnt===0?'wrong':'partial'}
+    } else {
+      const txt=(a||'').trim(),m=rec.essay&&rec.essay[q.id];
+      if(!txt){st='blank'}else if(m&&m.graded){st='graded';pts=Math.min(m.pts,max)}else st='pending';
+    }
+    per[q.id]={st,pts,max};
+    if(q.type==='essay'){ if(st==='graded'||st==='blank')essay+=pts; else pend++ }
+    else{auto+=pts;if(st==='correct')c++;else if(st==='blank')b++;else{w++;if(st==='partial')pa++}}
+  }
+  const obj=QS.filter(q=>q.type!=='essay').length;
+  const official=cfg.confirm.key&&cfg.confirm.scoring&&pend===0;
+  return {per,auto,essay,pend,total:auto+essay,c,w,b,pa,obj,pct:obj?Math.round(c*100/obj):0,official,provisional:!(cfg.confirm.key&&cfg.confirm.scoring)};
+}
+
+/* ====================== điều hướng ====================== */
+function view(n){['home','exam','result','teacher'].forEach(v=>$('#v-'+v).classList.toggle('hide',v!==n));window.scrollTo(0,0);stopTimer(n!=='exam')}
+let ses=null,tick=null,submitting=false,curRes=null;
+
+/* ====================== màn hình bắt đầu ====================== */
+function renderHome(){
+  const m=DATA.meta,nq=QS.length;
+  const lastR=load(LS.last,null);const hasLast=lastR&&load(LS.res,[]).some(r=>r.id===lastR);
+  const stu=load(LS.name,{name:'',cls:''});
+  const pickMode=cfg.mode==='both';let sel=cfg.mode==='practice'?'practice':'test';
+  const isTest=()=>sel==='test';
+  $('#hdrSub').textContent=m.subject+' '+m.grade;
+  $('#v-home').innerHTML=`
+  <div class="hero">
+   <div class="card">
+    <div class="org">${esc(cfg.org1)}<b>${esc(cfg.org2)}</b></div>
+    <h1>${esc(cfg.testTitle)}</h1>
+    <p class="sub">${esc(m.year)}</p>
+    <div class="chips">
+      <div class="chip"><span>Môn học</span><b>${esc(m.subject)}</b></div>
+      <div class="chip"><span>Khối lớp</span><b>${esc(m.grade)}</b></div>
+      <div class="chip"><span>Thời gian làm bài</span><b id="hTime"></b></div>
+      <div class="chip"><span>Tổng số câu hỏi</span><b>${nq} câu</b></div>
+      <div class="chip"><span>Tổng điểm</span><b>${fmt(totalMax())} điểm</b></div>
+    </div>
+    <div class="alert blue" style="margin-top:0"><b>Hướng dẫn làm bài</b>
+     <ol class="guide">
+      <li><b>Phần I</b> (${QS.filter(q=>q.type==='mcq').length} câu): chọn <b>một</b> đáp án đúng nhất.</li>
+      <li><b>Phần II</b> (${nTf} câu): mỗi câu có 4 ý a, b, c, d – chọn <b>Đúng</b> hoặc <b>Sai</b> cho từng ý.</li>
+      <li><b>Phần III</b> (${QS.filter(q=>q.type==='essay').length} câu tự luận): gõ câu trả lời vào ô trống, giáo viên sẽ chấm sau.</li>
+      <li>Dùng bảng câu hỏi để chuyển câu; nhấn <b>⚑ Đánh dấu xem lại</b> cho câu còn phân vân.</li>
+      <li>Bài làm được tự lưu. Nếu lỡ tải lại trang, em mở lại trang này để làm tiếp.</li>
+      <li>Hết giờ hệ thống sẽ <b>tự động nộp bài</b>. Nên nộp bài trước khi đóng trang.</li>
+     </ol></div>
+   </div>
+   <div class="card">
+    <h2 style="margin-top:0">Thông tin học sinh</h2>
+    <label class="f" for="inName">Họ và tên</label>
+    <input type="text" id="inName" autocomplete="off" maxlength="60" placeholder="Ví dụ: Nguyễn Văn An" value="${esc(stu.name)}">
+    <div class="err" id="eName"></div>
+    <label class="f" for="inCls">Lớp</label>
+    <input type="text" id="inCls" autocomplete="off" maxlength="12" placeholder="Ví dụ: 7A1" value="${esc(stu.cls)}">
+    <div class="err" id="eCls"></div>
+    ${pickMode?`<label class="f">Chọn chế độ</label><div class="modes">
+      <button class="mode on" data-m="test"><b>📝 Kiểm tra</b><span>Có giờ, không xem đáp án khi làm</span></button>
+      <button class="mode" data-m="practice"><b>🌱 Ôn luyện</b><span>Báo đúng/sai ngay, làm lại nhiều lần</span></button></div>`
+      :`<p class="hint" style="margin:12px 0 0">Chế độ: <span class="badge ${cfg.mode==='test'?'acc':'ok'}">${cfg.mode==='test'?'Kiểm tra':'Ôn luyện'}</span></p>`}
+    <p class="hint" id="modeNote" style="margin:10px 0 0"></p>
+    <div style="margin-top:16px"><button class="btn pri big" id="btnStart" style="width:100%">BẮT ĐẦU KIỂM TRA</button></div>
+    ${hasLast?`<div style="margin-top:12px"><button class="btn sec" id="btnLast" style="width:100%">Xem lại kết quả bài vừa nộp</button></div>`:''}
+   </div>
+  </div>`;
+  const upd=()=>{ $('#hTime').textContent=isTest()?cfg.minutes+' phút':'Không giới hạn';
+    $('#btnStart').textContent=isTest()?'BẮT ĐẦU KIỂM TRA':'BẮT ĐẦU ÔN LUYỆN';
+    $('#modeNote').textContent=isTest()?'Chế độ kiểm tra: không có gợi ý, không hiện đáp án khi đang làm bài.':'Chế độ ôn luyện: có phản hồi đúng/sai ngay, gợi ý kiến thức và được làm lại nhiều lần.'};
+  upd();
+  $$('.mode').forEach(b=>b.onclick=()=>{sel=b.dataset.m;$$('.mode').forEach(x=>x.classList.toggle('on',x===b));upd()});
+  $('#btnStart').onclick=()=>{
+    const name=$('#inName').value.trim().replace(/\s+/g,' '),cls=$('#inCls').value.trim();
+    $('#eName').textContent=name.length<2?'Vui lòng nhập họ và tên.':'';$('#eCls').textContent=!cls?'Vui lòng nhập lớp.':'';
+    if(name.length<2||!cls)return;
+    save(LS.name,{name,cls});startExam(name,cls,sel)};
+  if(hasLast)$('#btnLast').onclick=()=>{const r=load(LS.res,[]).find(x=>x.id===lastR);if(r)showResult(r,{fromSubmit:false})};
+}
+
+/* ====================== bắt đầu / khôi phục ====================== */
+function startExam(name,cls,mode){
+  const units=[];
+  const byGroup={};
+  QS.forEach(q=>{ if(q.group){ if(!byGroup[q.group]){byGroup[q.group]={sec:secOf(q),qs:[]};units.push(byGroup[q.group])} byGroup[q.group].qs.push(q.id)} else units.push({sec:secOf(q),qs:[q.id]}) });
+  let order=[];
+  ['I','II','III'].forEach(sc=>{let u=units.filter(x=>x.sec===sc);if(cfg.shuffleQ&&sc!=='III')u=shuffle(u);u.forEach(x=>order.push(...x.qs))});
+  const optOrder={};QS.filter(q=>q.type==='mcq').forEach(q=>{const ks=q.opts.map(o=>o.k);optOrder[q.id]=cfg.shuffleO?shuffle(ks):ks});
+  const now=Date.now();
+  ses={id:uid(),name,cls,mode,startedAt:now,endsAt:mode==='test'?now+cfg.minutes*60000:null,order,optOrder,answers:{},flags:{},checked:{},hint:{},cur:0,submitted:false};
+  persist();enterExam();
+}
+const persist=()=>{if(ses&&!ses.submitted){ses.savedAt=Date.now();save(LS.ses,ses)}};
+function enterExam(restored){
+  view('exam');buildExam();goto(ses.cur||0);startTimer();
+  if(restored)toast('Đã khôi phục bài làm của em. Chúc em làm bài tốt!');
+}
+function boot(){
+  applyTheme(load(LS.theme,matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+  const s=load(LS.ses,null);
+  if(s&&!s.submitted&&s.order&&s.order.length===QS.length){
+    ses=s;
+    if(ses.endsAt&&Date.now()>=ses.endsAt){submitExam('timeout');return}
+    enterExam(true);return;
+  }
+  view('home');renderHome();
+}
+
+/* ====================== đồng hồ ====================== */
+function startTimer(){stopTimer(true);updTimer();tick=setInterval(updTimer,1000)}
+function stopTimer(clear){if(clear&&tick){clearInterval(tick);tick=null}}
+const warned={};
+function updTimer(){
+  const t=$('#timer');if(!t||!ses)return;
+  if(ses.mode==='practice'){t.textContent=mmss((Date.now()-ses.startedAt)/1000);t.title='Thời gian đã làm';return}
+  const left=Math.ceil((ses.endsAt-Date.now())/1000);
+  t.textContent=mmss(left);t.classList.toggle('low',left<=300);
+  if(left<=300&&!warned.five){warned.five=1;toast('⏰ Còn 5 phút!')}
+  if(left<=60&&!warned.one){warned.one=1;toast('⏰ Còn 1 phút! Hãy kiểm tra lại bài.')}
+  if(left<=0){stopTimer(true);toast('Hết giờ! Hệ thống đang nộp bài…');submitExam('timeout')}
+}
+
+/* ====================== giao diện làm bài ====================== */
+function buildExam(){
+  const test=ses.mode==='test';
+  $('#v-exam').innerHTML=`
+  <div class="bar noprint">
+    <div><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="progA"><i id="progI"></i></div><div class="ptxt" id="progT"></div></div>
+    <div class="timer" id="timer" aria-label="${test?'Thời gian còn lại':'Thời gian đã làm'}">--:--</div>
+    <button class="btn warn tbtn" id="btnSubmit">${test?'NỘP BÀI':'KẾT THÚC & XEM KẾT QUẢ'}</button>
+  </div>
+  <div class="exam">
+    <div class="card qcard" id="qcard" aria-live="polite"></div>
+    <aside class="card navwrap">
+      <div class="navhead"><span>Bảng câu hỏi</span><button class="iconbtn" id="navTog" style="display:none">Hiện/Ẩn danh sách câu</button></div>
+      <div class="navbody" id="navBody"></div>
+    </aside>
+  </div>`;
+  $('#btnSubmit').onclick=requestSubmit;
+  const tog=$('#navTog'),isSmall=()=>matchMedia('(max-width:900px)').matches;
+  const fit=()=>{tog.style.display=isSmall()?'':'none';if(!isSmall())$('#navBody').classList.remove('collapsed')};
+  tog.onclick=()=>$('#navBody').classList.toggle('collapsed');fit();if(isSmall())$('#navBody').classList.add('collapsed');window.onresize=fit;
+}
+const posOf=id=>ses.order.indexOf(id);
+function ansState(q){
+  const a=ses.answers[q.id];
+  if(q.type==='mcq')return a?'done':'none';
+  if(q.type==='tf'){const n=a?Object.keys(a).length:0;return n===4?'done':n>0?'part':'none'}
+  return (a||'').trim()?'done':'none';
+}
+function renderNav(){
+  const secs=[['I','Phần I · Trắc nghiệm'],['II','Phần II · Đúng/Sai'],['III','Phần III · Tự luận']];
+  let h='';
+  secs.forEach(([sc,lb])=>{const ids=ses.order.filter(id=>secOf(QM[id])===sc);if(!ids.length)return;
+    h+=`<div class="nsec">${lb}</div><div class="ngrid">`+ids.map(id=>{const i=posOf(id),st=ansState(QM[id]);
+      return `<button class="nb ${st==='done'?'done':st==='part'?'part':''} ${ses.flags[id]?'flag':''} ${i===ses.cur?'cur':''}" data-i="${i}" aria-label="Câu ${i+1}${st==='done'?', đã làm':st==='part'?', làm dở':', chưa làm'}${ses.flags[id]?', đánh dấu xem lại':''}">${i+1}</button>`}).join('')+'</div>'});
+  h+=`<div class="legend"><span><i style="background:var(--ok-soft);border-color:var(--ok)"></i>Đã làm</span><span><i></i>Chưa làm</span><span><i style="background:var(--acc-soft);border-color:var(--acc)"></i>Xem lại</span><span><i style="box-shadow:0 0 0 2px var(--pri)"></i>Đang xem</span></div>`;
+  $('#navBody').innerHTML=h;
+  $$('.nb',$('#navBody')).forEach(b=>b.onclick=()=>goto(+b.dataset.i));
+}
+function renderProg(){
+  const done=QS.filter(q=>ansState(q)==='done').length,p=Math.round(done*100/QS.length);
+  $('#progI').style.width=p+'%';$('#progA').setAttribute('aria-valuenow',p);
+  $('#progT').textContent=`Đã làm ${done}/${QS.length} câu (${p}%)`+(Object.values(ses.flags).some(Boolean)?` · ${Object.values(ses.flags).filter(Boolean).length} câu đánh dấu xem lại`:'');
+}
+function goto(i){ses.cur=Math.max(0,Math.min(QS.length-1,i));persist();renderQuestion();renderNav();renderProg();
+  const cur=$('.nb.cur');cur&&cur.scrollIntoView&&cur.scrollIntoView({block:'nearest'})}
+function renderQuestion(){
+  const id=ses.order[ses.cur],q=QM[id],pr=ses.mode==='practice',no=ses.cur+1;
+  const secLbl={mcq:'Phần I · Trắc nghiệm',tf:'Phần II · Đúng/Sai',essay:'Phần III · Tự luận'}[q.type];
+  let body='';
+  if(q.type==='mcq'){
+    const ks=ses.optOrder[id];const a=ses.answers[id];
+    body=`<div class="qtext">${esc(q.text)}</div>${q.img?`<img src="${q.img}" alt="Hình minh họa câu hỏi">`:''}<div class="opts" role="radiogroup" aria-label="Các phương án">`+
+     ks.map((k,j)=>{const o=q.opts.find(x=>x.k===k);let cls=a===k?'sel':'';
+       if(pr&&a){ if(k===keyMcq(id))cls='ok'; else if(a===k)cls='bad' }
+       return `<button class="opt ${cls}" role="radio" aria-checked="${a===k}" data-k="${k}"><span class="lab">${'ABCD'[j]}</span><span>${esc(o.t)}</span></button>`}).join('')+'</div>';
+    if(pr&&a){const okk=a===keyMcq(id);body+=`<div class="fb ${okk?'ok':'bad'}">${okk?'✅ Chính xác! Giỏi lắm!':'❌ Chưa đúng. Đáp án đúng là: '+'ABCD'[ks.indexOf(keyMcq(id))]+'. '+esc(q.opts.find(o=>o.k===keyMcq(id)).t)}<br><small>Kiến thức: ${esc(q.topic)}</small></div>`}
+  } else if(q.type==='tf'){
+    const a=ses.answers[id]||{},chk=pr&&ses.checked[id],k=chk?keyTf(id):null;
+    body=`<div class="passage">${esc(q.stem)}${q.source?`<small>${esc(q.source)}</small>`:''}</div><div class="qtext" style="font-size:16px">Em hãy chọn <b>Đúng</b> hoặc <b>Sai</b> cho mỗi ý sau:</div>`+
+     q.items.map(it=>{const v=a[it.k];let cls='';if(chk&&v!==undefined)cls=v===k[it.k]?'ok':'bad';
+      return `<div class="tfrow ${cls}" data-it="${it.k}"><p><b>${it.k})</b> ${esc(it.t)}</p><div class="tfbtns"><button class="tfb ${v===true?'sel':''} ${chk&&k[it.k]===true?'key':''}" data-v="1" aria-pressed="${v===true}">Đúng</button><button class="tfb ${v===false?'sel':''} ${chk&&k[it.k]===false?'key':''}" data-v="0" aria-pressed="${v===false}">Sai</button></div></div>`}).join('');
+    if(pr){ body+=`<div class="row"><button class="btn sec" id="btnChk">${chk?'Ẩn kết quả':'Kiểm tra đáp án'}</button></div>`;
+      if(chk){const n=q.items.filter(it=>a[it.k]===k[it.k]).length;body+=`<div class="fb ${n===4?'ok':'info'}">Em đúng ${n}/4 ý.${cfg.confirm.key?'':' <small>(Đáp án câu Đúng/Sai đang chờ giáo viên xác nhận.)</small>'}<br><small>Kiến thức: ${esc(q.topic)}</small></div>`}}
+  } else {
+    const t=ses.answers[id]||'';
+    body=`<div class="qtext">${esc(q.text)}</div><textarea class="ess" id="essay" placeholder="Nhập câu trả lời của em tại đây…" maxlength="6000" aria-label="Câu trả lời tự luận">${esc(t)}</textarea><div class="hint" id="cnt">${t.length}/6000 ký tự</div>`;
+    if(pr){body+=`<div class="row" style="margin-top:10px"><button class="btn sec" id="btnRef">${ses.checked[id]?'Ẩn đáp án gợi ý':'Xem đáp án gợi ý'}</button></div>`;
+      if(ses.checked[id])body+=`<div class="ref">${refHtml(S.ref[id])}</div>`}
+  }
+  if(pr&&q.type!=='essay'){ body+=`<div class="row" style="margin-top:10px"><button class="btn sec" id="btnHint">💡 Gợi ý kiến thức</button></div>${ses.hint[id]?`<div class="fb info">Gợi ý: hãy ôn lại chủ đề «${esc(q.topic)}» trong đề cương.</div>`:''}`}
+  const fl=!!ses.flags[id];
+  $('#qcard').innerHTML=`<div class="qhead"><span class="badge">${secLbl}</span><span class="qno">Câu ${no}</span><span class="orig">(đề gốc: Câu ${q.no} · ${fmt(maxOf(q))} điểm)</span><span class="sp"></span><button class="btn ${fl?'warn':'sec'}" id="btnFlag" aria-pressed="${fl}">⚑ ${fl?'Bỏ đánh dấu':'Đánh dấu xem lại'}</button></div>${body}
+   <div class="qfoot"><button class="btn sec" id="btnPrev" ${ses.cur===0?'disabled':''}>◀ Câu trước</button><button class="btn pri" id="btnNext">${ses.cur===QS.length-1?'Về câu đầu':'Câu sau ▶'}</button></div>`;
+  bindQ(q);
+}
+function refHtml(lines){return lines.map(l=>/^\s*\+/.test(l)?`<p class="l2">${esc(l)}</p>`:`<p>${esc(l)}</p>`).join('')}
+function bindQ(q){
+  const id=q.id;
+  $('#btnPrev').onclick=()=>goto(ses.cur-1);
+  $('#btnNext').onclick=()=>goto(ses.cur===QS.length-1?0:ses.cur+1);
+  $('#btnFlag').onclick=()=>{ses.flags[id]=!ses.flags[id];persist();renderQuestion();renderNav();renderProg()};
+  if(q.type==='mcq')$$('.opt').forEach(b=>b.onclick=()=>{ses.answers[id]=(ses.answers[id]===b.dataset.k&&ses.mode==='test')?undefined:b.dataset.k;if(ses.answers[id]===undefined)delete ses.answers[id];persist();renderQuestion();renderNav();renderProg()});
+  if(q.type==='tf'){
+    $$('.tfrow').forEach(r=>$$('.tfb',r).forEach(b=>b.onclick=()=>{const a=ses.answers[id]=ses.answers[id]||{},k=r.dataset.it,v=b.dataset.v==='1';
+      if(a[k]===v)delete a[k];else a[k]=v;if(!Object.keys(a).length)delete ses.answers[id];persist();renderQuestion();renderNav();renderProg()}));
+    const c=$('#btnChk');c&&(c.onclick=()=>{ses.checked[id]=!ses.checked[id];persist();renderQuestion()});
+  }
+  if(q.type==='essay'){
+    let to;const ta=$('#essay');ta.oninput=()=>{$('#cnt').textContent=ta.value.length+'/6000 ký tự';clearTimeout(to);to=setTimeout(()=>{if(ta.value.trim())ses.answers[id]=ta.value;else delete ses.answers[id];persist();renderNav();renderProg()},250)};
+    ta.onblur=()=>{if(ta.value.trim())ses.answers[id]=ta.value;else delete ses.answers[id];persist();renderNav();renderProg()};
+    const r=$('#btnRef');r&&(r.onclick=()=>{ses.answers[id]=ta.value;ses.checked[id]=!ses.checked[id];persist();renderQuestion()});
+  }
+  const h=$('#btnHint');h&&(h.onclick=()=>{ses.hint[id]=true;persist();renderQuestion()});
+}
+document.addEventListener('keydown',e=>{
+  if(!ses||$('#v-exam').classList.contains('hide')||$('#modalRoot').children.length)return;
+  if(/^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName))return;
+  if(e.key==='ArrowRight')goto(ses.cur+1);else if(e.key==='ArrowLeft')goto(ses.cur-1);
+  else if(/^[a-dA-D]$/.test(e.key)){const q=QM[ses.order[ses.cur]];if(q.type==='mcq'){const b=$$('.opt')['abcd'.indexOf(e.key.toLowerCase())];b&&b.click()}}
+});
+
+/* ====================== nộp bài ====================== */
+async function requestSubmit(){
+  if(!ses||ses.submitted||submitting)return;
+  const un=QS.filter(q=>ansState(q)!=='done'),fl=QS.filter(q=>ses.flags[q.id]);
+  let b=`<p>Em sắp nộp bài. <b>Sau khi nộp không thể sửa lại.</b></p>`;
+  if(un.length)b+=`<div class="alert red">⚠ Em còn <b>${un.length}</b> câu chưa làm xong: ${un.map(q=>'Câu '+(posOf(q.id)+1)).join(', ')}.</div>`;
+  else b+=`<div class="alert" style="background:var(--ok-soft);border-color:var(--ok)">✅ Em đã làm đủ tất cả các câu.</div>`;
+  if(fl.length)b+=`<div class="alert">⚑ Còn ${fl.length} câu đánh dấu xem lại: ${fl.map(q=>'Câu '+(posOf(q.id)+1)).join(', ')}.</div>`;
+  if(ses.mode==='test'&&ses.endsAt)b+=`<p class="hint">Thời gian còn lại: ${mmss((ses.endsAt-Date.now())/1000)}</p>`;
+  const ok=await modal({title:'Xác nhận nộp bài',body:b,actions:[{l:'Quay lại làm bài',v:false,c:'sec'},{l:'Nộp bài',v:true,c:'pri'}]});
+  if(ok)submitExam('manual');
+}
+function submitExam(reason){
+  if(!ses||ses.submitted||submitting)return;
+  submitting=true;
+  try{
+    $$('#modalRoot .mback').forEach(m=>m._close&&m._close(false));
+    const ta=$('#essay');if(ta&&ta.value.trim())ses.answers[QM[ses.order[ses.cur]].id]=ta.value;
+    ses.submitted=true;
+    const end=reason==='timeout'&&ses.endsAt?Math.min(Date.now(),ses.endsAt):Date.now();
+    const rec={id:uid(),name:ses.name,cls:ses.cls,mode:ses.mode,startedAt:ses.startedAt,submittedAt:end,reason,
+      durationSec:Math.round((end-ses.startedAt)/1000),limitMin:ses.mode==='test'?cfg.minutes:null,order:ses.order,optOrder:ses.optOrder,answers:ses.answers,essay:{}};
+    const all=load(LS.res,[]);all.push(rec);save(LS.res,all);save(LS.last,rec.id);del(LS.ses);
+    stopTimer(true);ses=null;showResult(rec,{fromSubmit:true,timeout:reason==='timeout'});
+  }finally{submitting=false}
+}
+
+/* ====================== biểu đồ SVG ====================== */
+function donut(parts,size=170){
+  const tot=parts.reduce((s,p)=>s+p.v,0)||1,r=size/2-14,cx=size/2,C=2*Math.PI*r;let off=0;
+  const arcs=parts.filter(p=>p.v>0).map(p=>{const len=C*p.v/tot;const s=`<circle r="${r}" cx="${cx}" cy="${cx}" fill="none" stroke="${p.c}" stroke-width="24" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 ${cx} ${cx})"/>`;off+=len;return s}).join('');
+  return `<svg viewBox="0 0 ${size} ${size}" width="${size}" height="${size}" role="img" aria-label="Biểu đồ kết quả"><circle r="${r}" cx="${cx}" cy="${cx}" fill="none" stroke="var(--line)" stroke-width="24"/>${arcs}<text x="${cx}" y="${cx+8}" text-anchor="middle" font-size="26" font-weight="800" fill="var(--ink)">${Math.round(parts[0].v*100/tot)}%</text></svg>`;
+}
+function hbars(rows){return rows.map(r=>`<div class="hb"><span>${esc(r.l)}</span><div class="tr"><i style="width:${Math.max(0,Math.min(100,r.p))}%;background:${r.c||'var(--pri)'}"></i></div><b>${Math.round(r.p)}%</b></div>`).join('')}
+function hist(vals,max){
+  const bins=10,cnt=Array(bins).fill(0);vals.forEach(v=>{let i=Math.min(bins-1,Math.floor(v/max*bins));cnt[i]++});const m=Math.max(1,...cnt);
+  const W=520,H=170,bw=W/bins;
+  return `<svg viewBox="0 0 ${W} ${H+28}" role="img" aria-label="Phổ điểm" style="width:100%">`+cnt.map((c,i)=>`<rect x="${i*bw+4}" y="${H-c/m*H}" width="${bw-8}" height="${c/m*H}" rx="5" fill="var(--pri)"/><text x="${i*bw+bw/2}" y="${H-c/m*H-4}" text-anchor="middle" font-size="12" fill="var(--ink)">${c||''}</text><text x="${i*bw+bw/2}" y="${H+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${fmt(i*max/bins)}</text>`).join('')+'</svg>';
+}
+
+/* ====================== màn hình kết quả ====================== */
+function ansText(q,rec,withKey){
+  const a=rec.answers[q.id];
+  if(q.type==='mcq'){const ks=rec.optOrder&&rec.optOrder[q.id]||q.opts.map(o=>o.k);const lab=k=>'ABCD'[ks.indexOf(k)]+'. '+q.opts.find(o=>o.k===k).t;
+    return `Em chọn: <b>${a?esc(lab(a)):'(bỏ trống)'}</b>`+(withKey?`<br>Đáp án đúng: <b>${esc(lab(keyMcq(q.id)))}</b>`:'')}
+  if(q.type==='tf'){const k=keyTf(q.id);return q.items.map(it=>{const v=(a||{})[it.k];const ok=v===k[it.k];
+    return `<div>${it.k}) ${esc(it.t)}<br><small>Em chọn: <b>${v===undefined?'(bỏ trống)':v?'Đúng':'Sai'}</b>${withKey?` · Đáp án: <b>${k[it.k]?'Đúng':'Sai'}</b> ${v===undefined?'':ok?'✅':'❌'}`:''}</small></div>`}).join('')}
+  return `<div style="white-space:pre-wrap">${a?esc(a):'(bỏ trống)'}</div>`+(withKey?`<div class="ref"><b>Gợi ý đáp án:</b>${refHtml(S.ref[q.id])}</div>`:'');
+}
+function showResult(rec,opt={}){
+  curRes=rec;view('result');
+  const ev=evaluate(rec),pr=rec.mode==='practice',show=pr||cfg.reveal==='now',review=pr||cfg.showReview;
+  const wrongT={};QS.forEach(q=>{const s=ev.per[q.id].st;if(s==='wrong'||s==='partial'||(s==='blank'&&q.type!=='essay')){(wrongT[q.topic]=wrongT[q.topic]||[]).push(posOf2(rec,q.id))}});
+  const topicBars=TOPICS.map(t=>{const qs=QS.filter(q=>q.topic===t&&q.type!=='essay');const m=qs.reduce((s,q)=>s+ev.per[q.id].max,0),g=qs.reduce((s,q)=>s+ev.per[q.id].pts,0);return {l:t,p:m?g*100/m:0,c:m&&g/m<.5?'var(--bad)':g/m<.8?'var(--acc)':'var(--ok)'}});
+  const pct=ev.pct;
+  const msg=pct>=90?'🌟 Xuất sắc! Em nắm kiến thức rất vững. Hãy tiếp tục phát huy nhé!':pct>=75?'👏 Rất tốt! Em đã hiểu bài khá chắc, chỉ cần ôn thêm vài điểm nhỏ.':pct>=50?'👍 Khá ổn! Em đã có nền tảng tốt, ôn lại các phần còn sai để tiến bộ hơn nữa.':'💪 Đừng nản lòng! Hãy đọc lại đề cương, làm lại ở chế độ ôn luyện – em chắc chắn sẽ tiến bộ.';
+  const state=rec.reason==='timeout'?'<span class="badge bad">Hết giờ – tự động nộp</span>':'<span class="badge ok">Đã nộp bài</span>';
+  let h=`<div class="card"><div class="row"><div><div class="org" style="text-align:left">${esc(cfg.org1)} · ${esc(cfg.org2)}</div><h2 style="margin:6px 0">${esc(cfg.testTitle)}</h2></div><span class="sp"></span>${state}<span class="badge ${pr?'ok':'acc'}">${pr?'Ôn luyện':'Kiểm tra'}</span></div>
+  <p style="margin:6px 0"><b>${esc(rec.name)}</b> · Lớp <b>${esc(rec.cls)}</b> · Nộp lúc ${dstr(rec.submittedAt)} · Thời gian làm bài: <b>${mmss(rec.durationSec)}</b>${rec.limitMin?' / '+rec.limitMin+' phút':''}</p>`;
+  if(!show){
+    h+=`<div class="alert blue"><b>Bài làm của em đã được ghi nhận.</b><br>Kết quả sẽ do giáo viên công bố sau. Em không cần làm gì thêm.</div>`;
+  } else {
+    h+=`<div class="scorebox"><div><div class="hint">Điểm phần trắc nghiệm (chấm tự động)</div><div class="big-n">${fmt(ev.auto)}<small style="font-size:.35em;color:var(--muted)"> / ${fmt(autoMax())}</small></div>${ev.provisional&&!pr?'<span class="badge acc">Tạm tính – chờ giáo viên xác nhận đáp án</span>':''}</div>
+    <div style="flex:1;min-width:220px">${pr?`<div class="hint">Ở chế độ ôn luyện, điểm chỉ để em tự đánh giá.</div>`:ev.official?`<div class="hint">Điểm chính thức</div><div style="font-size:30px;font-weight:800">${fmt(ev.total)} / ${fmt(totalMax())}</div>`:`<div class="hint">Điểm chính thức</div><div style="font-size:18px;font-weight:700">⏳ Chờ giáo viên ${ev.pend?'chấm '+ev.pend+' câu tự luận':'xác nhận đáp án và thang điểm'}</div><div class="hint">Điểm tự luận tối đa ${fmt(QS.filter(q=>q.type==='essay').reduce((s,q)=>s+maxOf(q),0))}</div>`}</div></div>
+    <div class="rgrid"><div class="tile ok"><b>${ev.c}</b><span>Câu đúng</span></div><div class="tile bad"><b>${ev.w}</b><span>Câu sai${ev.pa?` (${ev.pa} câu đúng một phần)`:''}</span></div><div class="tile"><b>${ev.b}</b><span>Câu chưa trả lời</span></div><div class="tile info"><b>${ev.pend}</b><span>Tự luận chờ chấm</span></div><div class="tile"><b>${ev.pct}%</b><span>Tỉ lệ trả lời đúng (${ev.c}/${ev.obj} câu khách quan)</span></div></div>
+    <div class="alert" style="background:var(--pri-soft);border-color:var(--pri)">${msg}</div>
+    <div class="two"><div><h3>Biểu đồ kết quả</h3><div class="row" style="justify-content:center">${donut([{v:ev.c,c:'var(--ok)'},{v:ev.w,c:'var(--bad)'},{v:ev.b,c:'var(--muted)'}])}<div class="hint"><div>🟩 Đúng: ${ev.c}</div><div>🟥 Sai: ${ev.w}</div><div>⬜ Bỏ trống: ${ev.b}</div></div></div></div>
+    <div><h3>Mức độ nắm kiến thức (phần khách quan)</h3>${hbars(topicBars)}</div></div>
+    <h3>Nội dung kiến thức cần ôn tập thêm</h3>`;
+    const wt=Object.keys(wrongT);
+    h+=wt.length?`<ul>${wt.map(t=>`<li><b>${esc(t)}</b> – xem lại các câu: ${wrongT[t].sort((a,b)=>a-b).map(n=>'Câu '+n).join(', ')}</li>`).join('')}</ul>`:'<p>🎉 Em không có câu khách quan nào sai. Tuyệt vời!</p>';
+    if(review){
+      h+=`<h3>Xem lại bài làm &amp; lời giải</h3><p class="hint">Phần giải thích lấy từ đáp án trong đề gốc của giáo viên.</p>`;
+      h+=rec.order.map((id,i)=>{const q=QM[id],p=ev.per[id];const cl={correct:'ok',wrong:'bad',partial:'pa',blank:'bl',pending:'pa',graded:'ok'}[p.st];
+        const lb={correct:'Đúng',wrong:'Sai',partial:'Đúng một phần',blank:'Chưa trả lời',pending:'Chờ chấm',graded:'Đã chấm'}[p.st];
+        return `<div class="rv ${cl}"><div class="row"><b>Câu ${i+1}</b><span class="orig">(đề gốc: Câu ${q.no})</span><span class="sp"></span><span class="badge ${cl==='ok'?'ok':cl==='bad'?'bad':'acc'}">${lb} · ${fmt(p.pts)}/${fmt(p.max)} đ</span></div><p style="font-weight:600">${esc(q.type==='tf'?q.stem:q.text)}</p>${ansText(q,rec,true)}</div>`}).join('');
+    } else h+=`<p class="hint">Giáo viên chưa cho phép xem đáp án và lời giải.</p>`;
+  }
+  h+=`<div class="row noprint" style="margin-top:18px"><button class="btn pri" onclick="print()">🖨 In kết quả</button><button class="btn sec" id="bCsv">⬇ Tải kết quả (CSV)</button>${pr||cfg.allowRetry?'<button class="btn sec" id="bRetry">🔁 Làm lại bài</button>':''}<button class="btn sec" id="bHome">🏠 Về trang đầu</button></div></div>`;
+  $('#v-result').innerHTML=h;
+  $('#bHome').onclick=()=>{view('home');renderHome()};
+  $('#bCsv').onclick=()=>downloadCsv([rec],'ket-qua-'+slug(rec.name));
+  const rt=$('#bRetry');rt&&(rt.onclick=()=>{startExam(rec.name,rec.cls,rec.mode)});
+  if(opt.timeout)toast('Hết giờ – bài làm đã được tự động nộp.');
+}
+const posOf2=(rec,id)=>rec.order.indexOf(id)+1;
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').toLowerCase()||'hoc-sinh';
+
+/* ====================== CSV / tệp ====================== */
+function download(name,text,type){const b=new Blob(['\ufeff'+text],{type:type+';charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function downloadCsv(list,name){
+  const dec=cfg.csvDec,n=v=>dec===','?fmt(v):String(parseFloat(Number(v).toFixed(2)));
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const head=['STT','Họ và tên','Lớp','Chế độ','Bắt đầu','Nộp lúc','Thời gian làm (mm:ss)','Cách nộp','Số câu đúng','Số câu sai','Số câu bỏ trống','Tự luận chờ chấm','Điểm trắc nghiệm','Điểm tự luận','Tổng điểm','Trạng thái'];
+  QS.forEach(x=>head.push('Câu '+x.no));
+  const lines=['sep=,',head.map(q).join(',')];
+  list.forEach((r,i)=>{const e=evaluate(r);
+    const st=r.mode==='practice'?'Ôn luyện':e.official?'Chính thức':e.pend?'Chờ chấm tự luận':'Tạm tính (chờ xác nhận đáp án/thang điểm)';
+    const row=[i+1,r.name,r.cls,r.mode==='practice'?'Ôn luyện':'Kiểm tra',dstr(r.startedAt),dstr(r.submittedAt),mmss(r.durationSec),r.reason==='timeout'?'Hết giờ':'Tự nộp',e.c,e.w,e.b,e.pend,n(e.auto),n(e.essay),n(e.total),st];
+    QS.forEach(x=>row.push(n(e.per[x.id].pts)));
+    lines.push(row.map(v=>typeof v==='number'?v:q(v)).join(','));
+  });
+  download(name+'.csv',lines.join('\r\n'),'text/csv');
+}
+
+/* ====================== chủ đề / giao diện ====================== */
+function applyTheme(t){document.documentElement.dataset.theme=t;$('#themeLbl').textContent=t==='dark'?'Sáng':'Tối';save(LS.theme,t)}
+$('#btnTheme').onclick=()=>applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark');
+$('#btnTeacher').onclick=()=>{
+  if(ses&&!ses.submitted&&!$('#v-exam').classList.contains('hide')){toast('Em đang làm bài. Hãy hoàn thành hoặc nộp bài trước.');return}
+  openTeacher()};
+
+/* ====================== KHU VỰC GIÁO VIÊN ====================== */
+let tTab='guide',gradeId=null,tfilter={mode:'test',cls:''};
+async function openTeacher(){
+  const pin=load(LS.pin,null);
+  if(!pin){
+    const r=await modal({title:'Tạo mã PIN cho giáo viên',body:`<p>Đây là lần đầu mở khu vực giáo viên. Hãy tạo mã PIN (tối thiểu 4 ký tự) để học sinh không vào được trang này.</p><input type="password" id="p1" placeholder="Mã PIN mới" autocomplete="new-password"><div style="height:8px"></div><input type="password" id="p2" placeholder="Nhập lại mã PIN" autocomplete="new-password"><div class="err" id="pe"></div><p class="hint">Lưu ý: PIN chỉ ngăn học sinh vào nhầm, không phải bảo mật tuyệt đối (xem mục «Bảo mật»).</p>`,
+      actions:[{l:'Hủy',v:false},{l:'Tạo PIN',v:true,c:'pri',pre:b=>{const a=$('#p1',b).value,c=$('#p2',b).value;if(a.length<4){$('#pe',b).textContent='PIN cần ít nhất 4 ký tự.';return false}if(a!==c){$('#pe',b).textContent='Hai lần nhập chưa giống nhau.';return false}window.__np=a}}]});
+    if(!r)return;save(LS.pin,hash(window.__np));window.__np=null;toast('Đã tạo mã PIN.');
+  } else {
+    const r=await modal({title:'Khu vực giáo viên',body:`<p>Nhập mã PIN để tiếp tục.</p><input type="password" id="p1" placeholder="Mã PIN" autocomplete="off"><div class="err" id="pe"></div><p class="hint">Quên PIN? Xem hướng dẫn trong tệp HUONG_DAN.</p>`,
+      actions:[{l:'Hủy',v:false},{l:'Vào',v:true,c:'pri',pre:b=>{if(hash($('#p1',b).value)!==pin){$('#pe',b).textContent='Sai mã PIN.';return false}}}]});
+    if(!r)return;
+  }
+  view('teacher');renderTeacher();
+}
+function renderTeacher(){
+  const tabs=[['guide','📋 Cần xác nhận'],['set','⚙ Thiết lập'],['key','🔑 Đáp án & điểm'],['res','📊 Kết quả & thống kê'],['grade','✍ Chấm tự luận'],['data','💾 Dữ liệu'],['sec','🛡 Bảo mật']];
+  $('#v-teacher').innerHTML=`<div class="card"><div class="row"><h2 style="margin:0">Khu vực giáo viên</h2><span class="sp"></span><button class="btn sec" id="tExit">Thoát về trang học sinh</button></div>
+   <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button class="tab ${tTab===k?'on':''}" data-t="${k}" role="tab">${l}</button>`).join('')}</div><div id="tBody"></div></div>`;
+  $('#tExit').onclick=()=>{view('home');renderHome()};
+  $$('.tab').forEach(b=>b.onclick=()=>{tTab=b.dataset.t;renderTeacher()});
+  ({guide:tGuide,set:tSet,key:tKey,res:tRes,grade:tGrade,data:tData,sec:tSec})[tTab]();
+}
+function pendingItems(){
+  const L=[];
+  if(!cfg.confirm.key)L.push({k:'key',t:'Đáp án câu Đúng/Sai (Câu 13–16)',d:'File Word không ghi đáp án phần này. Đáp án trong website là <b>AI đề xuất</b> dựa trên nội dung đề cương – cần thầy/cô kiểm tra ở tab «Đáp án &amp; điểm» rồi xác nhận. Đáp án trắc nghiệm A–D lấy từ chữ đỏ trong file Word.'});
+  if(!cfg.confirm.scoring)L.push({k:'scoring',t:'Thang điểm và quy tắc chấm',d:'File Word chỉ ghi “Phần II: 2,0 điểm”. Các mức còn lại là <b>mặc định tạm đặt</b>: Phần I 0,25 điểm/câu (tổng 3,0); Phần III 1,25 điểm/câu (tổng 5,0); câu Đúng/Sai theo quy tắc chung 1 ý = 10%, 2 ý = 25%, 3 ý = 50%, 4 ý = 100% điểm của câu.'});
+  if(!cfg.confirm.time)L.push({k:'time',t:'Thời gian làm bài',d:'File Word không ghi thời gian. Đang đặt mặc định <b>'+cfg.minutes+' phút</b>.'});
+  return L;
+}
+function tGuide(){
+  const L=pendingItems();
+  $('#tBody').innerHTML=(L.length?`<div class="alert"><b>Có ${L.length} nội dung cần giáo viên xác nhận trước khi dùng chấm điểm chính thức</b> (website không tự suy đoán thay giáo viên):<ul>${L.map(i=>`<li><b>${i.t}</b>: ${i.d}</li>`).join('')}</ul></div>`:'<div class="alert" style="background:var(--ok-soft);border-color:var(--ok)">✅ Mọi nội dung đã được giáo viên xác nhận.</div>')+
+  `<div class="grid2"><div class="alert blue"><b>Đối chiếu với file Word</b><ul><li>${QS.filter(q=>q.type==='mcq').length} câu trắc nghiệm A–D</li><li>${nTf} câu Đúng/Sai (${QS.filter(q=>q.type==='tf').reduce((s,q)=>s+q.items.length,0)} ý)</li><li>${QS.filter(q=>q.type==='essay').length} câu tự luận</li><li>Không có hình ảnh, bảng số liệu hay công thức toán trong đề.</li></ul></div>
+   <div class="alert blue"><b>Lưu ý về nội dung gốc</b><ul><li>Câu 16 ý d: đề gốc có ký tự “d)” thừa trong nội dung – đã bỏ ký tự thừa này.</li><li>Phần “Duyệt TTCM / Giáo viên” cuối đề không đưa vào bài thi.</li><li>Đáp án gợi ý của 4 câu tự luận lấy từ file Word, chỉ hiện cho giáo viên (và cho học sinh nếu bật «hiển thị lời giải»).</li><li>Chủ đề kiến thức (dùng cho phần “cần ôn tập thêm”) do website gom nhóm theo nội dung câu hỏi.</li></ul></div></div>`;
+}
+function swHtml(id,label,on,hint){return `<div class="sw"><input type="checkbox" id="${id}" ${on?'checked':''}><label for="${id}"><b>${label}</b>${hint?`<br><span class="hint">${hint}</span>`:''}</label></div>`}
+function tSet(){
+  $('#tBody').innerHTML=`<div class="grid2"><div>
+   <div class="fld"><label for="sMode">Chế độ sử dụng</label><select id="sMode"><option value="test">Kiểm tra (có giờ, không gợi ý)</option><option value="practice">Ôn luyện (báo đúng/sai ngay)</option><option value="both">Cho học sinh tự chọn</option></select></div>
+   <div class="fld"><label for="sMin">Thời gian kiểm tra (phút)</label><input type="number" id="sMin" min="1" max="240" value="${cfg.minutes}"></div>
+   ${swHtml('sSQ','Đảo thứ tự câu hỏi',cfg.shuffleQ,'Đảo trong từng phần; câu thuộc cùng ngữ liệu chung được giữ liền nhau. Phần tự luận giữ nguyên.')}
+   ${swHtml('sSO','Đảo thứ tự phương án A–D',cfg.shuffleO,'Chỉ áp dụng cho câu trắc nghiệm 4 phương án.')}
+  </div><div>
+   <div class="fld"><label for="sReveal">Công bố kết quả cho học sinh</label><select id="sReveal"><option value="now">Hiện điểm trắc nghiệm ngay sau khi nộp</option><option value="later">Chưa công bố (chỉ báo đã nộp)</option></select></div>
+   ${swHtml('sRev','Hiển thị đáp án &amp; lời giải sau khi nộp',cfg.showReview,'Chỉ áp dụng ở chế độ kiểm tra. Ôn luyện luôn có phản hồi.')}
+   ${swHtml('sRetry','Cho phép làm lại bài (chế độ kiểm tra)',cfg.allowRetry,'Ôn luyện luôn được làm lại.')}
+   <div class="fld"><label for="sDec">Dấu thập phân trong CSV</label><select id="sDec"><option value=",">Dấu phẩy 2,5 (Excel tiếng Việt)</option><option value=".">Dấu chấm 2.5 (Excel tiếng Anh)</option></select></div>
+  </div></div>
+  <h3>Tiêu đề hiển thị</h3><div class="grid2"><div class="fld"><label>Cơ quan chủ quản</label><input type="text" id="sO1" value="${esc(cfg.org1)}"></div><div class="fld"><label>Tên trường</label><input type="text" id="sO2" value="${esc(cfg.org2)}"></div></div>
+  <div class="fld"><label>Tên bài kiểm tra</label><input type="text" id="sTt" value="${esc(cfg.testTitle)}"></div>
+  <div class="row"><button class="btn pri" id="sSave">Lưu thiết lập</button><button class="btn sec" id="sReset">Khôi phục mặc định</button></div>`;
+  $('#sMode').value=cfg.mode;$('#sReveal').value=cfg.reveal;$('#sDec').value=cfg.csvDec;
+  $('#sSave').onclick=()=>{const m=Math.round(+$('#sMin').value);if(!(m>=1&&m<=240)){toast('Thời gian phải từ 1 đến 240 phút.');return}
+    if(m!==cfg.minutes)cfg.confirm.time=true;
+    Object.assign(cfg,{mode:$('#sMode').value,minutes:m,shuffleQ:$('#sSQ').checked,shuffleO:$('#sSO').checked,reveal:$('#sReveal').value,showReview:$('#sRev').checked,allowRetry:$('#sRetry').checked,csvDec:$('#sDec').value,org1:$('#sO1').value.trim()||DEF.org1,org2:$('#sO2').value.trim()||DEF.org2,testTitle:$('#sTt').value.trim()||DEF.testTitle});
+    saveCfg();toast('Đã lưu thiết lập.')};
+  $('#sReset').onclick=async()=>{if(await modal({title:'Khôi phục mặc định?',body:'<p>Thiết lập, đáp án đã sửa và các xác nhận sẽ trở về ban đầu. Kết quả học sinh <b>không</b> bị xóa.</p>',actions:[{l:'Hủy',v:false},{l:'Khôi phục',v:true,c:'danger'}]})){cfg=merge(DEF,{});saveCfg();renderTeacher()}};
+}
+function tKey(){
+  const mc=QS.filter(q=>q.type==='mcq'),tf=QS.filter(q=>q.type==='tf'),es=QS.filter(q=>q.type==='essay');
+  const selK=(id,v)=>`<select data-mk="${id}">${['A','B','C','D'].map(k=>`<option ${k===v?'selected':''}>${k}</option>`).join('')}</select>`;
+  $('#tBody').innerHTML=`
+  <h3>Điểm từng phần</h3>
+  <div class="grid2"><div class="fld"><label>Phần I – điểm mỗi câu</label><input type="number" id="kM" step="0.05" min="0" value="${cfg.pMcq}"><span class="hint">${mc.length} câu → ${fmt(cfg.pMcq*mc.length)} điểm</span></div>
+  <div class="fld"><label>Phần II – tổng điểm (đề ghi 2,0 điểm)</label><input type="number" id="kT" step="0.05" min="0" value="${cfg.pTf}"><span class="hint">${tf.length} câu → ${fmt(cfg.pTf/tf.length)} điểm/câu</span></div></div>
+  <div class="fld"><label>Phần III – điểm từng câu tự luận</label><div class="row">${es.map(q=>`<span>Câu ${q.no}: <input type="number" data-e="${q.id}" step="0.25" min="0" value="${cfg.pEssay[q.id]}" style="width:90px"></span>`).join('')}</div></div>
+  <div class="fld"><label>Quy tắc chấm câu Đúng/Sai (tỉ lệ điểm của câu theo số ý đúng)</label><div class="row">${[1,2,3,4].map(n=>`<span>${n} ý: <input type="number" data-r="${n}" step="0.05" min="0" max="1" value="${cfg.tfRule[n]}" style="width:90px"></span>`).join('')}<span class="hint">(0 ý đúng = 0)</span></div></div>
+  <div class="row"><button class="btn pri" id="kSaveP">Lưu thang điểm</button><span class="badge ${cfg.confirm.scoring?'ok':'acc'}">${cfg.confirm.scoring?'Đã xác nhận':'Chưa xác nhận'}</span><span class="hint">Tổng điểm hiện tại: <b>${fmt(totalMax())}</b></span></div>
+  <h3>Đáp án trắc nghiệm A–D <span class="badge ok">Từ chữ đỏ trong file Word</span></h3>
+  <div class="tw"><table class="t"><tr><th>Câu</th><th>Nội dung</th><th>Đáp án</th></tr>${mc.map(q=>`<tr><td>${q.no}</td><td>${esc(q.text.slice(0,90))}…</td><td>${selK(q.id,keyMcq(q.id))}${cfg.keyOv.mcq[q.id]?' <span class="badge acc">đã sửa</span>':''}</td></tr>`).join('')}</table></div>
+  <h3>Đáp án Đúng/Sai ${cfg.confirm.key?'<span class="badge ok">Giáo viên đã xác nhận</span>':'<span class="badge acc">AI đề xuất – chưa có trong file Word, cần xác nhận</span>'}</h3>
+  <div class="tw"><table class="t"><tr><th>Câu</th><th>Ý</th><th>Nội dung</th><th>Đáp án</th></tr>${tf.map(q=>q.items.map((it,i)=>`<tr>${i===0?`<td rowspan="4">${q.no}</td>`:''}<td>${it.k}</td><td>${esc(it.t)}</td><td><select data-tk="${q.id}|${it.k}"><option value="1" ${keyTf(q.id)[it.k]?'selected':''}>Đúng</option><option value="0" ${keyTf(q.id)[it.k]?'':'selected'}>Sai</option></select></td></tr>`).join('')).join('')}</table></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="kSave">Lưu đáp án</button><button class="btn warn" id="kConf">${cfg.confirm.key?'Bỏ xác nhận':'✔ Tôi đã kiểm tra – xác nhận đáp án Đúng/Sai'}</button><button class="btn sec" id="kRst">Khôi phục đáp án gốc</button></div>
+  <p class="hint">Khi sửa đáp án hoặc thang điểm, điểm của mọi bài đã nộp được tính lại tự động.</p>`;
+  $('#kSaveP').onclick=()=>{cfg.pMcq=Math.max(0,+$('#kM').value||0);cfg.pTf=Math.max(0,+$('#kT').value||0);$$('[data-e]').forEach(i=>cfg.pEssay[i.dataset.e]=Math.max(0,+i.value||0));$$('[data-r]').forEach(i=>cfg.tfRule[i.dataset.r]=Math.min(1,Math.max(0,+i.value||0)));
+    cfg.confirm.scoring=true;saveCfg();toast('Đã lưu và xác nhận thang điểm. Tổng '+fmt(totalMax())+' điểm.');renderTeacher()};
+  const readKeys=()=>{$$('[data-mk]').forEach(s=>{if(s.value!==S.mcq[s.dataset.mk])cfg.keyOv.mcq[s.dataset.mk]=s.value;else delete cfg.keyOv.mcq[s.dataset.mk]});
+    const tfo={};$$('[data-tk]').forEach(s=>{const[id,k]=s.dataset.tk.split('|');(tfo[id]=tfo[id]||{})[k]=s.value==='1'});
+    Object.keys(tfo).forEach(id=>{const same=Object.keys(tfo[id]).every(k=>tfo[id][k]===S.tf[id][k]);if(same)delete cfg.keyOv.tf[id];else cfg.keyOv.tf[id]=tfo[id]})};
+  $('#kSave').onclick=()=>{readKeys();saveCfg();toast('Đã lưu đáp án.');renderTeacher()};
+  $('#kConf').onclick=()=>{readKeys();cfg.confirm.key=!cfg.confirm.key;saveCfg();renderTeacher()};
+  $('#kRst').onclick=()=>{cfg.keyOv={mcq:{},tf:{}};cfg.confirm.key=false;saveCfg();renderTeacher()};
+}
+function filteredRes(){return load(LS.res,[]).filter(r=>(tfilter.mode==='all'||r.mode===tfilter.mode)&&(!tfilter.cls||r.cls.toLowerCase().includes(tfilter.cls.toLowerCase()))).sort((a,b)=>b.submittedAt-a.submittedAt)}
+function tRes(){
+  const L=filteredRes(),ev=L.map(evaluate),vals=ev.map(e=>e.total),n=L.length;
+  const avg=n?vals.reduce((a,b)=>a+b,0)/n:0;
+  const qs=QS.map(q=>{let ans=0,ok=0;L.forEach((r,i)=>{const s=ev[i].per[q.id].st;if(s!=='blank'){ans++;if(s==='correct'||s==='graded')ok++}});
+    return {q,ans,ok,blank:n-ans}});
+  $('#tBody').innerHTML=`<div class="row"><div class="fld" style="margin:0"><label>Chế độ</label><select id="fM"><option value="test">Kiểm tra</option><option value="practice">Ôn luyện</option><option value="all">Tất cả</option></select></div><div class="fld" style="margin:0;min-width:140px"><label>Lọc theo lớp</label><input type="text" id="fC" value="${esc(tfilter.cls)}" placeholder="vd: 7A1"></div><span class="sp"></span><button class="btn sec" id="bCsvAll">⬇ Xuất CSV (Excel)</button></div>
+  <div class="rgrid"><div class="tile"><b>${n}</b><span>Bài đã nộp</span></div><div class="tile"><b>${n?fmt(avg):'–'}</b><span>Điểm trung bình</span></div><div class="tile ok"><b>${n?fmt(Math.max(...vals)):'–'}</b><span>Cao nhất</span></div><div class="tile bad"><b>${n?fmt(Math.min(...vals)):'–'}</b><span>Thấp nhất</span></div></div>
+  <p class="hint">Điểm = trắc nghiệm tự động + tự luận đã chấm (tự luận chưa chấm tính 0 tạm thời).</p>
+  ${n?`<div class="two"><div><h3>Phổ điểm</h3>${hist(vals,totalMax())}</div><div><h3>Tỉ lệ đúng từng câu (trên số bài có trả lời)</h3><div style="max-height:260px;overflow:auto">${hbars(qs.map(x=>({l:'Câu '+x.q.no+(x.q.type==='essay'?' (TL)':''),p:x.ans?x.ok*100/x.ans:0,c:x.ans&&x.ok/x.ans<.5?'var(--bad)':'var(--pri)'})))}</div></div></div>
+  <h3>Danh sách bài làm</h3><div class="tw"><table class="t"><tr><th>#</th><th>Họ tên</th><th>Lớp</th><th>Nộp lúc</th><th>Thời gian</th><th>Đúng</th><th>Sai</th><th>Trống</th><th>TN</th><th>TL</th><th>Tổng</th><th>Trạng thái</th><th></th></tr>
+  ${L.map((r,i)=>{const e=ev[i];return `<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${dstr(r.submittedAt)}${r.reason==='timeout'?' ⏰':''}</td><td>${mmss(r.durationSec)}</td><td>${e.c}</td><td>${e.w}</td><td>${e.b}</td><td>${fmt(e.auto)}</td><td>${e.pend?'chờ chấm':fmt(e.essay)}</td><td><b>${fmt(e.total)}</b></td><td>${r.mode==='practice'?'Ôn luyện':e.official?'Chính thức':e.pend?'Chờ chấm TL':'Tạm tính'}</td><td><button class="btn sec" data-v="${r.id}">Xem</button> <button class="btn danger" data-d="${r.id}">Xóa</button></td></tr>`}).join('')}</table></div>`:'<div class="alert blue">Chưa có bài làm nào theo bộ lọc này.</div>'}`;
+  $('#fM').value=tfilter.mode;$('#fM').onchange=e=>{tfilter.mode=e.target.value;tRes()};
+  $('#fC').onchange=e=>{tfilter.cls=e.target.value.trim();tRes()};
+  $('#bCsvAll').onclick=()=>L.length?downloadCsv(L,'ket-qua-lich-su-7'):toast('Chưa có dữ liệu để xuất.');
+  $$('[data-v]').forEach(b=>b.onclick=()=>viewRes(b.dataset.v));
+  $$('[data-d]').forEach(b=>b.onclick=async()=>{if(await modal({title:'Xóa bài làm?',body:'<p>Bài làm này sẽ bị xóa khỏi thiết bị. Không thể hoàn tác.</p>',actions:[{l:'Hủy',v:false},{l:'Xóa',v:true,c:'danger'}]})){save(LS.res,load(LS.res,[]).filter(r=>r.id!==b.dataset.d));tRes()}});
+}
+function viewRes(id){
+  const r=load(LS.res,[]).find(x=>x.id===id);if(!r)return;const e=evaluate(r);
+  modal({title:`${r.name} – lớp ${r.cls}`,wide:true,body:`<p>Tổng <b>${fmt(e.total)}</b> điểm (TN ${fmt(e.auto)} + TL ${fmt(e.essay)}) · Đúng ${e.c} · Sai ${e.w} · Trống ${e.b}</p>`+r.order.map((qid,i)=>{const q=QM[qid],p=e.per[qid];return `<div class="rv ${{correct:'ok',wrong:'bad',partial:'pa',blank:'bl',pending:'pa',graded:'ok'}[p.st]}"><b>Câu ${i+1}</b> <span class="orig">(đề gốc: Câu ${q.no})</span> · ${fmt(p.pts)}/${fmt(p.max)} đ<br>${ansText(q,r,true)}</div>`}).join('')});
+}
+function tGrade(){
+  const all=load(LS.res,[]).filter(r=>r.mode==='test'||true);
+  const pend=all.filter(r=>evaluate(r).pend>0).sort((a,b)=>a.submittedAt-b.submittedAt);
+  if(gradeId&&!all.find(r=>r.id===gradeId))gradeId=null;
+  if(!gradeId){
+    $('#tBody').innerHTML=pend.length?`<p>Có <b>${pend.length}</b> bài đang chờ chấm tự luận:</p><div class="tw"><table class="t"><tr><th>Họ tên</th><th>Lớp</th><th>Nộp lúc</th><th>Số câu chờ chấm</th><th></th></tr>${pend.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.cls)}</td><td>${dstr(r.submittedAt)}</td><td>${evaluate(r).pend}</td><td><button class="btn pri" data-g="${r.id}">Chấm bài</button></td></tr>`).join('')}</table></div>`:'<div class="alert" style="background:var(--ok-soft);border-color:var(--ok)">✅ Không có bài tự luận nào đang chờ chấm.</div>';
+    $$('[data-g]').forEach(b=>b.onclick=()=>{gradeId=b.dataset.g;tGrade()});return;
+  }
+  const r=all.find(x=>x.id===gradeId),e=evaluate(r),es=QS.filter(q=>q.type==='essay');
+  $('#tBody').innerHTML=`<div class="row"><button class="btn sec" id="gBack">◀ Danh sách</button><h3 style="margin:0">${esc(r.name)} – lớp ${esc(r.cls)}</h3></div>`+es.map(q=>{const m=(r.essay||{})[q.id]||{},txt=(r.answers[q.id]||'').trim();
+    return `<div class="rv ${m.graded?'ok':'pa'}"><div class="row"><b>Câu ${q.no}</b><span class="badge">${fmt(cfg.pEssay[q.id])} điểm</span></div><p style="font-weight:600">${esc(q.text)}</p>
+    <div class="fld"><label>Bài làm của học sinh</label><div class="ref" style="white-space:pre-wrap;border-style:solid">${txt?esc(txt):'<i>(bỏ trống – tự động 0 điểm)</i>'}</div></div>
+    <details><summary><b>Đáp án gợi ý (từ file Word)</b></summary><div class="ref">${refHtml(S.ref[q.id])}</div></details>
+    ${txt?`<div class="row" style="margin-top:10px"><label>Điểm:</label><input type="number" style="width:100px" data-s="${q.id}" min="0" max="${cfg.pEssay[q.id]}" step="0.25" value="${m.graded?m.pts:''}"><span class="hint">/ ${fmt(cfg.pEssay[q.id])}</span><button class="btn pri" data-sv="${q.id}">Lưu điểm</button>${m.graded?'<span class="badge ok">Đã chấm</span>':''}</div>`:''}</div>`}).join('')+`<p>Tổng hiện tại: <b>${fmt(e.total)}</b> / ${fmt(totalMax())}${e.pend?` · còn ${e.pend} câu chờ chấm`:''}</p>`;
+  $('#gBack').onclick=()=>{gradeId=null;tGrade()};
+  $$('[data-sv]').forEach(b=>b.onclick=()=>{const id=b.dataset.sv,inp=$(`[data-s="${id}"]`),v=parseFloat(inp.value);
+    if(isNaN(v)||v<0||v>cfg.pEssay[id]){toast('Điểm phải từ 0 đến '+fmt(cfg.pEssay[id])+'.');return}
+    const list=load(LS.res,[]),t=list.find(x=>x.id===gradeId);t.essay=t.essay||{};t.essay[id]={pts:v,graded:true};save(LS.res,list);toast('Đã lưu điểm.');tGrade()});
+}
+function tData(){
+  const n=load(LS.res,[]).length;
+  $('#tBody').innerHTML=`<div class="grid2"><div class="alert blue"><b>Xuất dữ liệu</b><p>Hiện có <b>${n}</b> bài làm trên thiết bị này.</p><div class="row"><button class="btn pri" id="dCsv">⬇ CSV (mở bằng Excel)</button><button class="btn sec" id="dJson">⬇ Bản sao lưu JSON</button></div><p class="hint">CSV để xem/tính điểm trong Excel. JSON đầy đủ bài làm, dùng để gộp nhiều thiết bị.</p></div>
+  <div class="alert blue"><b>Nhập dữ liệu từ thiết bị khác</b><p>Chọn tệp JSON đã xuất từ máy khác. Bài trùng sẽ được bỏ qua.</p><input type="file" id="dFile" accept=".json,application/json"></div></div>
+  <div class="alert red"><b>Vùng nguy hiểm</b><p>Xóa toàn bộ kết quả trên thiết bị này (không thể hoàn tác – hãy xuất bản sao lưu trước).</p><button class="btn danger" id="dClr">Xóa tất cả kết quả</button></div>`;
+  $('#dCsv').onclick=()=>{const L=load(LS.res,[]);L.length?downloadCsv(L.sort((a,b)=>a.submittedAt-b.submittedAt),'ket-qua-lich-su-7'):toast('Chưa có dữ liệu.')};
+  $('#dJson').onclick=()=>download('sao-luu-ket-qua-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify({type:'aist-results',version:1,test:DATA.meta.id,exported:Date.now(),results:load(LS.res,[])}),'application/json');
+  $('#dFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{try{const j=JSON.parse(String(fr.result).replace(/^\ufeff/,''));if(j.type!=='aist-results'||!Array.isArray(j.results))throw 0;
+      if(j.test&&j.test!==DATA.meta.id){toast('Tệp này thuộc bài kiểm tra khác, không nhập được.');return}
+      const cur=load(LS.res,[]),ids=new Set(cur.map(r=>r.id));let add=0;
+      j.results.forEach(r=>{if(r&&r.id&&r.answers&&r.order&&!ids.has(r.id)){cur.push(r);ids.add(r.id);add++}});save(LS.res,cur);toast(`Đã nhập ${add} bài mới, bỏ qua ${j.results.length-add} bài trùng/không hợp lệ.`);tData()}catch(x){toast('Tệp không đúng định dạng sao lưu của AI Smart Test.')}};fr.readAsText(f)};
+  $('#dClr').onclick=async()=>{if(await modal({title:'Xóa tất cả kết quả?',body:'<p>Toàn bộ bài làm trên thiết bị này sẽ bị xóa vĩnh viễn.</p>',actions:[{l:'Hủy',v:false},{l:'Xóa tất cả',v:true,c:'danger'}]})){del(LS.res);del(LS.last);tData()}};
+}
+function tSec(){
+  $('#tBody').innerHTML=`<div class="alert red"><b>Giới hạn bảo mật của website ngoại tuyến – thầy/cô cần biết</b><ul>
+  <li><b>Đáp án nằm trong tệp index.html.</b> Tôi đã mã hóa nhẹ để không lộ khi xem nguồn thông thường, nhưng học sinh biết kỹ thuật (F12) vẫn có thể tìm ra. Không nên dùng cho kỳ thi quan trọng nếu không có giám sát.</li>
+  <li><b>Mã PIN chỉ chặn truy cập thông thường.</b> Dữ liệu lưu trong trình duyệt có thể bị xem/sửa bằng công cụ lập trình.</li>
+  <li><b>Kết quả lưu trên từng thiết bị</b> (LocalStorage). Xóa dữ liệu duyệt web, đổi trình duyệt hay dùng chế độ ẩn danh sẽ làm mất kết quả. Hãy xuất CSV/JSON ngay sau buổi kiểm tra.</li>
+  <li><b>Không chống gian lận</b>: không khóa được việc mở tab khác, chụp màn hình, hoặc tự sửa đồng hồ máy (đồng hồ dựa trên giờ của thiết bị).</li>
+  <li>Học sinh có thể làm bài ở nhiều thiết bị khác nhau; website không thể phát hiện.</li>
+  <li><b>Quyền riêng tư:</b> website không gửi bất cứ dữ liệu nào ra ngoài Internet.</li></ul></div>
+  <div class="alert blue"><b>Khuyến nghị:</b> dùng cho ôn tập và kiểm tra thường xuyên trên lớp có giáo viên giám sát; với bài kiểm tra định kì chính thức, cho học sinh làm trên máy của trường, bật chế độ «Kiểm tra», tắt hiển thị đáp án, và thu CSV/JSON ngay sau giờ làm bài.</div>`;
+}
+window.addEventListener('storage',e=>{if(e.key===LS.cfg)cfg=merge(DEF,load(LS.cfg,{}))});
+boot();
+})();
+</script>
+</body>
+</html>
+
+</body></html>
